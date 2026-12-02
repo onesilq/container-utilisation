@@ -122,7 +122,8 @@ h1,h2,h3,p{margin:0}
 .jb.s{color:#8B450C;background:#FDEDE0;border-color:#F9B474}
 .jump-more{display:inline-flex;align-items:center;height:18px;font-size:12px;line-height:16px;font-weight:700;color:#202020;border:1px solid #B1B1B1;border-radius:3px;padding:0 4px;background:var(--canvas);box-shadow:0 1px 1px rgba(0,0,0,.08);flex:none}
 .jump-set{display:inline-grid;place-items:center;width:18px;height:18px;border:0;background:none;padding:0;color:#202020;flex:none}
-/* Prototype bar, as in the Pods prototype: the Past shipments switch, shown on shipment pages only (Analytics had a chart-view switch here until v92) */
+/* Prototype bar, as in the Pods prototype: the Past shipments switch. Shipment pages: None / 3 / 3 months / Many. Analytics: Default / 100+ (v93, Default since v94; it had a
+   chart-view switch here until v92) */
 .proto-ctl{margin-left:auto;display:flex;align-items:center;gap:6px;background:var(--ink);color:#FFFFFF;border-radius:999px;padding:2px 2px 2px 13px;flex:none}
 .proto-ctl[hidden]{display:none}
 .proto-l{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;opacity:.7}
@@ -432,6 +433,8 @@ h1,h2,h3,p{margin:0}
 .in-sec{--in-pv:#7681FC;--in-pvh:#5E6AF0;--in-pw:#F9B474;--in-pwh:#F29D55}
 .in-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;min-height:32px;margin-top:28px}
 .in-h h2{font-size:16px;font-weight:600;line-height:16px;letter-spacing:-.048px;color:#111111}
+.in-hl{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.in-cap{font-size:13px;line-height:16px;color:#6C6C6C}
 .in-lg{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0;padding:0;list-style:none;font-size:12px;line-height:16px;color:#6C6C6C}
 .in-lg li{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .in-lg i{width:10px;height:10px;border-radius:3px}
@@ -634,6 +637,11 @@ h1,h2,h3,p{margin:0}
         <button type="button" class="proto-b" data-hist="new" aria-pressed="false">3 months</button>
         <button type="button" class="proto-b" data-hist="many" aria-pressed="true">Many</button>
       </div>
+      <div class="proto-ctl" id="proto-in" role="group" aria-label="Prototype: how many past shipments the client has" hidden>
+        <span class="proto-l">Past shipments</span>
+        <button type="button" class="proto-b" data-lots="0" aria-pressed="true">Default</button>
+        <button type="button" class="proto-b" data-lots="1" aria-pressed="false">100+</button>
+      </div>
     </div>
   </div>
 </div>
@@ -783,7 +791,7 @@ function util(s){
   /* The figure shown is the higher of space and weight used (designer, 16 Nov, v86): a container is full when either runs out. up is its text, uw its 0-100 value. */
   return {capCbm,capKg,has,vp,vw,ww,wp,byWt,up:byWt?wp:vp,uw:Math.max(vw,ww),heavy:s.kg!=null&&s.kg/capKg>=.9};
 }
-const S={route:'project',shipTab:'Details',cmtPill:'All',ntHidden:{},hPer:6,hMenu:null,hist:'many'};
+const S={route:'project',shipTab:'Details',cmtPill:'All',ntHidden:{},hPer:6,hMenu:null,hist:'many',lots:false};
 
 /* ---------- 3D container illustration ---------- */
 /* 3D container, drawn in the side-nav's line style: white surfaces with dark outlines, a see-through near wall and roof over the cargo, doors open at the right end. Cargo fills from the front wall (left) toward the doors. */
@@ -953,6 +961,21 @@ const SHIPS=(()=>{
   out.forEach(x=>{ x[2]+=lv0.length; });
   return old.concat(out);
 })();
+/* A busier client, for the Analytics page's "100+" Prototype choice (designer, 2 Dec, v93): the same months and monthly levels as SHIPS, with every month's
+   count doubled, so 142 shipments (88 in the last 12 months). Same generator as analytics-many-shipments-options, so the figures match that page. */
+const SHIPS_100=(()=>{
+  const sd=s=>()=>{ s=(s+0x6D2B79F5)|0; let t=Math.imul(s^s>>>15,1|s); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; };
+  const rnd=sd(7112537), r2=sd(20261116), out=[], nx={};
+  const lv=[40,35,46,38,33,44,39,48,42,37, 52,60,46,38,55,68,48,42,58,34,50,44], ct=[2,2,3,2,3,3,2,4,3,3, 3,2,4,2,5,3,6,4,3,5,4,3].map(c=>c*2);
+  const pj=['SILQ-7061148','SILQ-7066402','SILQ-7072915','SILQ-7077360','SILQ-7083027','SILQ-7089514','SILQ-7110288','SILQ-7104412','SILQ-7098731','SILQ-7120064','SILQ-7093310','SILQ-7116725','SILQ-7101589','SILQ-7108843'], ty=['40HQ','40HQ','40GP','20GP'];
+  lv.forEach((l,m)=>{
+    Array.from({length:ct[m]},()=>1+Math.floor(rnd()*27)).sort((a,b)=>a-b).forEach(d=>{
+      const p=pj[(m<10?0:6)+Math.floor(rnd()*(m<10?6:8))], t=ty[Math.floor(rnd()*ty.length)], v=Math.max(8,Math.min(96,Math.round(l+(rnd()-.5)*46))); nx[p]=(nx[p]||0)+1;
+      out.push([p+'S'+nx[p],d,m,t,v,t==='20GP'&&v<45?Math.round(84+r2()*13):Math.max(3,Math.round(v*(.14+r2()*.42)))]);
+    });
+  });
+  return out;
+})();
 /* NOW is the number of months in the sample: month NOW-1 is Oct 2026, the latest */
 const NOW=HMONTHS.length;
 /* The Analytics page's periods: Past 3 / 6 / 12 Months, then All time (designer, 16 Nov, v91) */
@@ -963,7 +986,8 @@ const SZL={'20GP':"20' GP",'40GP':"40' GP",'40HQ':"40' HQ"};
    histAll counts all of them, whatever the period. From HIST_MIN past shipments the popover shows the chart and the average; 1–5 get the link to
    Analytics alone, and a first shipment no history at all (designer, 16 Nov). */
 const HIST_MIN=6;
-const histAll=s=>{ const all=SHIPS.filter(x=>!s||x[0]!==PROJECT.id+s.sfx); return S.hist==='none'?[]:S.hist==='few'?all.slice(-3):S.hist==='new'?all.filter(x=>x[2]>=NOW-3):all; };
+/* S.lots: the Analytics page's Prototype bar set to 100+ (v93). It swaps in SHIPS_100 on Analytics only (no shipment given); shipment pages keep SHIPS. */
+const histAll=s=>{ if(!s&&S.lots&&S.hist==='many'&&S.route==='insights') return SHIPS_100; const all=SHIPS.filter(x=>!s||x[0]!==PROJECT.id+s.sfx); return S.hist==='none'?[]:S.hist==='few'?all.slice(-3):S.hist==='new'?all.filter(x=>x[2]>=NOW-3):all; };
 /* The months a period covers. All time runs from the client's first shipment to now, so it never starts with empty months (22 with the sample data,
    3 for the '3 months' client); with no shipments at all, every month. */
 const perMonths=(per=S.hPer,s=null)=>{ if(per!=='all') return per; const all=histAll(s); return all.length?NOW-Math.min(...all.map(x=>x[2])):NOW; };
@@ -1315,7 +1339,8 @@ function renderShipment(k){
 /* Opened by "View utilisation history" in the popover, or by Analytics in the side nav. Only the Container Utilisation tab is built; the others are stubs.
    The page looks the same however it's opened (designer, 16 Nov). It has its own period menu (S.hPer, Past 6 Months to start); the popover always shows 6 months (v83).
    One chart, Side by side (insPairSvg): volume and weight as a pair of bars per shipment. The By shipment and Line graph views, and the Prototype bar
-   that switched between the three, were removed in v92 (designer, 17 Nov). */
+   that switched between the three, were removed in v92 (designer, 17 Nov). From 100 shipments in the period the chart shows monthly averages instead
+   (insMonthSvg, v93); the Prototype bar's 100+ choice loads a client with 142. */
 const IN_TABS=['CRD','Milestone','Shipments','Transit Time','Inspections','Carbon Emission','Rates','Container Utilisation'];
 function renderInsights(){
   const last=IN_TABS.length-1;
@@ -1327,7 +1352,8 @@ function renderInsights(){
 /* The title row with the period menu, the chart 14px under it, and its legend centred under the chart (designer, 16 Nov). */
 function insCardHTML(){
   if(!hShips(null).length) return `<div class="in-h"><h2>Utilisation history</h2>${hPicker('pg')}</div><p class="in-empty">No container shipments ${S.hPer==='all'?'':`in the last ${S.hPer} months `}yet.</p>`;
-  return `<div class="in-h ch"><h2>Utilisation history</h2>${hPicker('pg')}</div>
+  const n=hShips(null).length;
+  return `<div class="in-h ch"><div class="in-hl"><h2>Utilisation history</h2>${n>=IN_MONTHLY?`<span class="in-cap">Monthly averages · ${n} shipments</span>`:''}</div>${hPicker('pg')}</div>
     <div class="hc" id="in-chart"></div>
     <ul class="in-lg in-lg-c" aria-label="Legend"><li><i class="pv"></i>Volume</li><li><i class="pw"></i>Weight</li></ul>`;
 }
@@ -1336,7 +1362,30 @@ function insCardHTML(){
 const insFit=h=>{ const b=$('#body'), y0=h.getBoundingClientRect().top-b.getBoundingClientRect().top+b.scrollTop, pad=parseFloat(getComputedStyle($('#v-insights')).paddingBottom)||0; return Math.floor(b.clientHeight-y0-pad); };
 const insPlotH=(W,t,below)=>W<560?150:Math.max(210,Math.min(640,t-22-below));
 function drawInsChart(){ const h=$('#in-chart'); if(!h) return; h.innerHTML=''; /* the old drawing goes first: wider than a shrunk window, it adds a scrollbar that would cut the height */
-  const w=Math.max(280,Math.floor(h.clientWidth)), t=insFit(h); h.dataset.w=w; h.dataset.t=t; h.innerHTML=insPairSvg(w,t); }
+  const w=Math.max(280,Math.floor(h.clientWidth)), t=insFit(h); h.dataset.w=w; h.dataset.t=t; h.innerHTML=hShips(null).length>=IN_MONTHLY?insMonthSvg(w,t):insPairSvg(w,t); }
+
+/* Monthly averages (designer, 2 Dec, v93; option A of analytics-many-shipments-options): when the period has IN_MONTHLY shipments or more, a pair per
+   shipment gets too thin (2px bars for 142 shipments), so the chart shows one pair per calendar month instead, each the month's average volume and weight,
+   in the same side-by-side bars and slot maths. A month with no shipments keeps its slot, empty. The dashed average stays the per-shipment one (the mean of
+   each shipment's higher figure), so it's the same number as in the per-shipment chart. Hover a month for its averages and how many shipments it had. */
+const IN_MONTHLY=100;
+function insMonthSvg(W,T){
+  const list=hShips(null), n=list.length, nm=perMonths(), m0=NOW-nm, yrs=nm>12, f1=v=>v.toFixed(1), gl=38, gr=64, top=22, H=insPlotH(W,T,28+(yrs?14:0)+30), base=top+H, plotW=W-gl-gr, y=v=>top+H*(1-v/100);
+  const slot=plotW/nm, pair=Math.min(48,slot*.72), bw=pair/2.19, gap=Math.max(1,pair-2*bw), short=slot<30;
+  const bar=(x0,v,cls)=>`<rect class="ic-b ${cls}" x="${f1(x0)}" y="${f1(y(v))}" width="${f1(bw)}" height="${f1(base-y(v))}"/>`;
+  const avg=Math.round(list.reduce((a,x)=>a+Math.max(x[4],x[5]),0)/n), mean=(l,i)=>Math.round(l.reduce((a,x)=>a+x[i],0)/l.length);
+  let grid='', cols='', labels='';
+  [0,25,50,75,100].forEach(v=>{ grid+=`<path d="M${gl} ${f1(y(v))}H${f1(W-gr)}" stroke="${v?'#EFEFEF':'#D9D9D9'}"/><text x="${gl-8}" y="${f1(y(v)+3.5)}" text-anchor="end" class="in-ax">${v}%</text>`; });
+  for(let k=0;k<nm;k++){ const m=m0+k, x0=gl+slot*k, xc=x0+slot/2, mo=HMONTHS[m][0], l=list.filter(x=>x[2]===m);
+    if(l.length){ const v=mean(l,4), w=mean(l,5), tip=`<b>${mo} ${HMONTHS[m][1]}</b> · ${v}% volume · ${w}% weight<br><span>Average of ${l.length} shipment${l.length===1?'':'s'}</span>`;
+      cols+=`<g class="ic">${bar(xc-gap/2-bw,v,'pv')}${bar(xc+gap/2,w,'pw')}<rect class="hc-hit" x="${f1(x0)}" y="${top}" width="${f1(slot)}" height="${H}" data-tx="${f1(xc)}" data-ty="${f1(y(Math.max(v,w)))}" data-tip="${tip.replace(/"/g,'&quot;')}"/></g>`; }
+    const t=short?mo[0]:!yrs&&(k===0||mo==='Jan')&&slot>=62?`${mo} ${HMONTHS[m][1]}`:mo;
+    labels+=`<text x="${f1(xc)}" y="${base+19}" text-anchor="middle" class="in-mo">${t}</text>${k?`<path d="M${f1(x0)} ${base}v5" stroke="#C9C9C9"/>`:''}`;
+    if(yrs&&(k===0||mo==='Jan')) labels+=`<text x="${f1(xc)}" y="${base+33}" text-anchor="middle" class="in-yr">${HMONTHS[m][1]}</text>`; }
+  const ya=f1(y(avg));
+  return `<svg class="in-svg" viewBox="0 0 ${W} ${base+28+(yrs?14:0)}" width="${W}" height="${base+28+(yrs?14:0)}" role="img" aria-label="Average volume and weight used each month by ${n} shipments over ${nm} months, side by side. On average the higher of the two is ${avg}% per shipment.">
+    ${grid}${cols}<path d="M${gl} ${ya}H${f1(W-gr)}" stroke="#404040" stroke-width="1.2" stroke-dasharray="3 3"/><text x="${f1(W-gr+10)}" y="${f1(+ya+4)}" class="in-avg">Avg ${avg}%</text>${labels}</svg>`;
+}
 
 /* Side by side (designer, 16 Nov; Figma 249:41181): each shipment, oldest to newest, as two square bars next to each other, volume then weight, with
    no colour bands. One slot per shipment; the pair takes up to 72% of it, at most 48px, the bars 1px+ apart (the Figma's 22px bars
@@ -1364,6 +1413,8 @@ function insPairSvg(W,T){
 
 /* ---------- router ---------- */
 const ROUTES=['projects','project','s1','s2','s3','insights'];
+/* Default or 100+ pressed on Analytics; neither when a shipment page's switch has set None, 3 or 3 months */
+function syncLots(){ $$('[data-lots]').forEach(b=>b.setAttribute('aria-pressed',String(S.hist==='many'&&S.lots===(b.dataset.lots==='1')))); }
 function go(r){
   if(!ROUTES.includes(r)) r='projects';
   closePop(); closeNav();
@@ -1374,6 +1425,7 @@ function go(r){
   $('#v-shipment').hidden=!shipBy(r);
   $('#v-insights').hidden=r!=='insights';
   $('#proto-h').hidden=!shipBy(r);
+  $('#proto-in').hidden=r!=='insights'; syncLots();
   $('#body').classList.toggle('lp-on',r==='projects');
   if(r==='projects') renderLanding(); else if(r==='project') renderProject(); else if(r==='insights') renderInsights(); else renderShipment(r);
   D.open=false; drawUD();
@@ -1403,6 +1455,9 @@ document.addEventListener('click',e=>{
   const hb=t.closest('[data-hp]'); if(hb){ S.hMenu=S.hMenu===hb.dataset.hp?null:hb.dataset.hp; redrawHist(); const f=$('.hp-menu [aria-checked="true"]')||$(`[data-hp="${hb.dataset.hp}"]`); if(f) f.focus(); return; }
   if(S.hMenu&&!t.closest('.hp-menu')){ S.hMenu=null; $$('.hp-menu').forEach(m=>{ m.hidden=true; }); $$('[data-hp]').forEach(b=>b.setAttribute('aria-expanded','false')); }
     const hi=t.closest('[data-hist]'); if(hi){ S.hist=hi.dataset.hist; $$('[data-hist]').forEach(b=>b.setAttribute('aria-pressed',String(b===hi))); if(shipBy(S.route)){ renderShipment(S.route); drawUD(); } return; }
+    /* Analytics' Past shipments: Default is the sample data (Many on shipment pages; renamed on Analytics, designer, 2 Dec, v94); 100+ is SHIPS_100 and opens
+       All time, where the monthly chart shows (v93) */
+    const lo=t.closest('[data-lots]'); if(lo){ S.lots=lo.dataset.lots==='1'; S.hist='many'; if(S.lots) S.hPer='all'; $$('[data-hist]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.hist==='many'))); syncLots(); renderInsights(); return; }
     if(!t.closest('#pop')&&!t.closest('#sh-dd')) closePop();
     if(D.open&&!t.closest('#ud')&&!t.closest('[data-ud]')) udClose();
     if(t.closest('[data-ud]')){ if(D.open) udClose(); else udOpen(); return; }
