@@ -200,50 +200,79 @@ details pre{border-radius:0 0 13px 13px;max-height:520px;font-size:12px}
 .sw span{display:grid;font-size:13px;line-height:17px;min-width:0}
 .sw code{background:none;padding:0;color:var(--ink-3);font-size:12px}
 
-/* history chart: the chart at its real width, scaled to fit, on a white card like the Analytics page. Under it the controls,
-   then two slots enlarged with their measurements. The chart's own type and colours are the product's, in light and dark mode. */
+/* history chart (Bands): the Analytics card drawn by the prototype's own code at its real width, then scaled to fit, on a white card.
+   Under it the controls. The card's own type, sizes and colours are the product's (copied from container-utilisation.html), in light and dark mode. */
 .demo.ch-demo{grid-template-columns:minmax(0,1fr)}
 .stage.ch{display:block;place-items:normal;min-height:0;padding:20px 20px 46px}
-.ch-frame{position:relative;background:#FFFFFF;border-radius:10px;padding:16px 16px 12px;box-shadow:0 1px 2px rgba(20,22,30,.08)}
-.ch-frame svg{display:block;width:100%;height:auto;font-family:"Inter",system-ui,sans-serif;font-variant-numeric:tabular-nums}
-.c-t{font-size:16px;font-weight:600;fill:#111111}
-.c-cap{font-size:13px;fill:#6C6C6C}
-.c-ax{font-size:10px;fill:#909090}
-.c-mo{font-size:12px;fill:#6C6C6C}
-.c-yr{font-size:10.5px;fill:#9A9A9A}
-.c-avg{font-size:12px;font-weight:600;fill:#464646}
-.c-lg{font-size:12px;fill:#6C6C6C}
-.c-p rect{transition:fill .12s}
-.c-p .v{fill:#7681FC}
-.c-p .w{fill:#F9B474}
-.c-p:hover .v{fill:#5E6AF0}
-.c-p:hover .w{fill:#F29D55}
-.c-p .c-hit{fill:transparent}
-.c-tip{position:absolute;z-index:2;transform:translate(-50%,calc(-100% - 8px));padding:6px 9px;border-radius:7px;background:#1E1E1E;color:#FFFFFF;font:12px/17px "Inter",system-ui,sans-serif;white-space:nowrap;pointer-events:none;box-shadow:0 12px 32px rgba(0,0,0,.14),0 2px 6px rgba(0,0,0,.06)}
-.c-tip b{font-weight:600}
-.c-tip span{color:#CFCFCF}
+.ch-frame{position:relative;background:#FFFFFF;border-radius:10px;padding:20px 24px;box-shadow:0 1px 2px rgba(20,22,30,.08)}
+.ch-fit{position:relative}
+.ch-card{position:absolute;left:0;top:0;transform-origin:0 0;font:14px/20px "Inter",system-ui,sans-serif;color:#202020;font-variant-numeric:tabular-nums}
 .ch-ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px;padding:18px;border-top:1px solid var(--line)}
-.ch-anat{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:18px 28px;align-items:center;padding:18px;border-top:1px solid var(--line)}
-.ch-anat svg{display:block;width:100%;max-width:520px;height:auto;font-family:var(--f-body);font-variant-numeric:tabular-nums}
-.an-box{display:grid;gap:10px;min-width:0}
-.an-h{font-size:12px;line-height:16px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
-.an-edge{stroke:var(--ink-3);stroke-opacity:.45;stroke-dasharray:2 3}
-.an-base{stroke:var(--ink-3)}
-.an-dim{stroke:var(--ink-2);stroke-width:1.2;fill:none}
-.an-lead{stroke:var(--ink-3);stroke-opacity:.5;stroke-dasharray:1 3}
-.an-l{font-size:12.5px;fill:var(--ink-2)}
-.an-v{font-weight:600;fill:var(--ink)}
-.ch-read{grid-template-columns:minmax(0,1fr);gap:8px}
-.ch-read div{grid-template-columns:92px minmax(0,1fr);gap:10px;padding-top:8px}
-.ch-read div:first-child{border-top:0;padding-top:0}
-.ch-read dt{padding-top:2px}
-.ch-read dd{font-size:14px;font-variant-numeric:tabular-nums}
-.sizes td{font-variant-numeric:tabular-nums}
-.sizes td small{color:var(--ink-3);font-weight:400;margin-left:4px}
-.rules td:first-child{width:150px}
+.rules td:first-child{width:170px}
+.ch-card .in-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 12px;min-height:32px;margin-bottom:14px}
+.ch-card h2{margin:0;font:600 20px/28px "Inter",system-ui,sans-serif;letter-spacing:-.1px;color:#111111}
+.ch-card .in-hl{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.ch-card .in-cap{font-size:13px;line-height:16px;color:#6C6C6C}
+.ch-card .in-fl{display:flex;align-items:center;gap:8px}
+.ch-card .hp-btn{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 12px;border-radius:5px;background:#ECEBEB;font-size:14px;font-weight:500;line-height:16px;letter-spacing:-.042px;color:#202020;white-space:nowrap}
+.ch-card .tm-p{font-weight:400;color:#6C6C6C}
+.ch-card .bd-sg{display:inline-flex;border-radius:5px;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.ch-card .bd-sg button{position:relative;height:30px;padding:0 12px;border:1px solid #B1B1B1;background:#FFFFFF;font-size:14px;font-weight:500;line-height:16px;color:#6C6C6C}
+.ch-card .bd-sg button:first-child{border-radius:5px 0 0 5px}
+.ch-card .bd-sg button:last-child{border-radius:0 5px 5px 0}
+.ch-card .bd-sg button+button{margin-left:-1px}
+.ch-card .bd-sg button:hover{background:#F1F1F1}
+.ch-card .bd-sg button[aria-pressed="true"]{z-index:1;border-color:#334BFA;background:#EBEDFF;color:#293CC8}
+.ch-card .bd-bx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));box-sizing:border-box;height:84px;margin:0 0 14px;border:1px solid #D5D5D5;border-radius:8px;background:#FFFFFF;box-shadow:0 1px 2px rgba(0,0,0,.05);overflow:hidden}
+.ch-card .bd-bx>div{display:grid;align-content:start;gap:8px;min-width:0;padding:12px 16px 8px;white-space:nowrap;color:#202020}
+.ch-card .bd-bx>div+div{border-left:1px solid #D5D5D5}
+.ch-card .bx-l{font-size:12px;line-height:16px}
+.ch-card .bx-l>span{color:#6C6C6C}
+.ch-card .bx-v{display:flex;align-items:center;gap:8px;min-width:0}
+.ch-card .bx-v b{flex:none;font-size:32px;font-weight:400;line-height:40px}
+.ch-card .bx-p{display:inline-flex;align-items:center;gap:6px;min-width:0;padding:2px 8px;border:1px solid #D5D5D5;border-radius:999px;font-size:12px;line-height:16px;overflow:hidden;text-overflow:ellipsis}
+.ch-card .bx-p i{flex:none;width:8px;height:8px;border-radius:50%;background:#EC8B8B;box-shadow:inset 0 0 0 1.5px #5A5E70}
+.ch-card .in-sub{display:flex;flex-wrap:wrap;align-items:center;gap:4px 24px;min-height:16px;margin:-4px 0 6px}
+.ch-card .in-axk{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 18px;margin:0 0 0 auto;font-size:11px;font-weight:500;line-height:16px;letter-spacing:.03em;text-transform:uppercase;color:#202020}
+.ch-card .in-axk>span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.ch-card .in-axk .ak-l{color:#9A9A9A}
+.ch-card .hc{position:relative}
+.ch-card .hc-hit{fill:transparent}
+.ch-card .hc-tip{position:absolute;z-index:3;transform-origin:50% 100%;padding:6px 9px;border-radius:7px;background:#1E1E1E;color:#FFFFFF;font-size:12px;line-height:17px;white-space:nowrap;pointer-events:none;box-shadow:0 12px 32px rgba(0,0,0,.14),0 2px 6px rgba(0,0,0,.06)}
+.ch-card .hc-tip b{font-weight:600}
+.ch-card .hc-tip span{color:#CFCFCF}
+.ch-card .hc-tip i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}
+.ch-card .in-svg{display:block;overflow:visible}
+.ch-card .in-svg *{pointer-events:none}
+.ch-card .in-svg .hc-hit{pointer-events:all}
+.ch-card .in-svg text{font-family:"Inter",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.ch-card .in-ax{font-size:10px;fill:#909090}
+.ch-card .in-mo{font-size:12px;fill:#6C6C6C}
+.ch-card .in-yr{font-size:10.5px;fill:#9A9A9A}
+.ch-card .in-avg{font-size:12px;font-weight:600;fill:#464646}
+.ch-card .ic-b{transition:fill .12s}
+.ch-card .bd0{fill:#EC8B8B;background:#EC8B8B}
+.ch-card .bd1{fill:#A4ACFC;background:#A4ACFC}
+.ch-card .bd2{fill:#A8DDB5;background:#A8DDB5}
+.ch-card .ic:hover .ic-b.bd0{fill:#E06C6C}
+.ch-card .ic:hover .ic-b.bd1{fill:#8A94F8}
+.ch-card .ic:hover .ic-b.bd2{fill:#86CC98}
+.ch-card .ic.pt,.ch-card .in-lg i.pt{opacity:.45}
+.ch-card .ln-p{fill:none;stroke:#5A5E70;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.ch-card .ln-g{stroke:#BDBDBD;stroke-dasharray:2 3;opacity:0;transition:opacity .12s}
+.ch-card .ic:hover .ln-g{opacity:1}
+.ch-card .ln-h{fill:#FFFFFF}
+.ch-card .ln-d{stroke:#5A5E70;stroke-width:1.5}
+.ch-card .ln-d,.ch-card .ln-h{transform-box:fill-box;transform-origin:center;transition:transform .12s}
+.ch-card .ic:hover .ln-d,.ch-card .ic:hover .ln-h{transform:scale(1.4)}
+.ch-card .in-lg{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;margin:14px 0 0;padding:0;list-style:none;font-size:12px;line-height:16px;color:#6C6C6C}
+.ch-card .in-lg li{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.ch-card .in-lg i{width:10px;height:10px;border-radius:3px}
+.ch-card .in-lg .bd-n{color:#9A9A9A}
+.ch-card i.ln-k{border-radius:50%;box-shadow:inset 0 0 0 1.5px #5A5E70}
 
 @media (max-width:720px){
-  .ch-ctl,.ch-anat{grid-template-columns:minmax(0,1fr)}
+  .ch-ctl{grid-template-columns:minmax(0,1fr)}
   h1{font-size:27px;line-height:33px}
   .demo{grid-template-columns:minmax(0,1fr)}
   .panel{border-left:0;border-top:1px solid var(--line)}
@@ -263,7 +292,7 @@ details pre{border-radius:0 0 13px 13px;max-height:520px;font-size:12px}
   <header>
     <p class="eyebrow">Container Utilisation · developer handoff</p>
     <h1>FCL button, container animation and history chart</h1>
-    <p class="lede">The new pieces of container utilisation. The FCL button sits in the header of the shipment's Overview card and shows how full the container is; clicking it opens the utilisation popover, where the 3D container loads. Each of those is one small file with no libraries, and neither needs anything else from the prototype. The third tab gives the sizing rules for the Analytics page's history chart.</p>
+    <p class="lede">The new pieces of container utilisation. The FCL button sits in the header of the shipment's Overview card and shows how full the container is; clicking it opens the utilisation popover, where the 3D container loads. Each of those is one small file with no libraries, and neither needs anything else from the prototype. The third tab is the Analytics page's history chart, Bands: a live copy and its rules.</p>
   </header>
 
   <div class="tabs" role="tablist" aria-label="Pieces to build">
@@ -276,8 +305,8 @@ details pre{border-radius:0 0 13px 13px;max-height:520px;font-size:12px}
       <span class="tab-tx"><b>Container animation</b><code>container-animation.js</code></span>
     </button>
     <button type="button" class="tab" role="tab" id="t-chart" aria-controls="chart" aria-selected="false" tabindex="-1">
-      <span class="tab-ic chart" aria-hidden="true"><svg width="30" height="20" viewBox="0 0 30 20"><path d="M1 19.5H29" stroke="#C9CCD6"/><rect x="2" y="8" width="3.6" height="11" fill="#7681FC"/><rect x="6.2" y="12" width="3.6" height="7" fill="#F9B474"/><rect x="11.4" y="4" width="3.6" height="15" fill="#7681FC"/><rect x="15.6" y="10" width="3.6" height="9" fill="#F9B474"/><rect x="20.8" y="9" width="3.6" height="10" fill="#7681FC"/><rect x="25" y="5" width="3.6" height="14" fill="#F9B474"/></svg></span>
-      <span class="tab-tx"><b>History chart</b><small>Analytics · sizing</small></span>
+      <span class="tab-ic chart" aria-hidden="true"><svg width="30" height="20" viewBox="0 0 30 20"><path d="M1 19.5H29" stroke="#C9CCD6"/><rect x="3" y="13" width="5" height="6" fill="#EC8B8B"/><rect x="3" y="8" width="5" height="4" fill="#A4ACFC"/><rect x="3" y="5" width="5" height="2" fill="#A8DDB5"/><rect x="12.5" y="15" width="5" height="4" fill="#EC8B8B"/><rect x="12.5" y="9" width="5" height="5" fill="#A4ACFC"/><rect x="12.5" y="3" width="5" height="5" fill="#A8DDB5"/><rect x="22" y="11" width="5" height="8" fill="#EC8B8B"/><rect x="22" y="6" width="5" height="4" fill="#A4ACFC"/><rect x="22" y="3" width="5" height="2" fill="#A8DDB5"/></svg></span>
+      <span class="tab-tx"><b>History chart</b><small>Analytics · Bands</small></span>
     </button>
   </div>
 
@@ -492,110 +521,91 @@ ContainerAnimation.play(el);                              <span class="c">// pla
   <!-- ============ Tab 3: the history chart ============ -->
   <section class="tp" id="chart" role="tabpanel" aria-labelledby="t-chart" hidden>
     <div class="tp-h">
-      <p class="lede">The Utilisation history chart on the Analytics page: a pair of bars for each shipment, volume then weight. With 100 shipments or more in the period it shows a pair for each month instead, each the month's averages. The chart fills the page's width, so the width of its bars and the gaps between them come from the chart's width and the number of pairs. These are the prototype's rules.</p>
+      <p class="lede">The Utilisation history chart on the Analytics page. <b>Bands is the design to build.</b> Each shipment falls into a band by how full it was: under 40%, 40–69%, or 70% and over. Line, picked when the page opens, shows the trend. Bars shows how many shipments fell into each band. Three figures sit above the chart.</p>
       <div class="file">
         <a class="btn" href="https://onesilq.github.io/container-utilisation/container-utilisation.html#insights" target="_blank" rel="noopener">Open Analytics in the prototype</a>
-        <span class="file-meta">Its Prototype bar switches between the usual sample (Default) and 100+.</span>
+        <span class="file-meta">It opens on Bands. Average and Scroll, dashed in its Prototype bar, were explored and won't be built.</span>
       </div>
     </div>
 
     <section class="demo ch-demo" aria-label="Live chart">
       <div class="stage ch">
-        <div class="ch-frame" id="c-art"></div>
+        <div class="ch-frame" id="c-frame"><div class="ch-fit" id="c-fit"><div class="ch-card" id="c-card"></div></div></div>
         <p class="stage-cap" id="c-cap"></p>
       </div>
       <div class="ch-ctl">
-        <fieldset>
-          <legend>Window width</legend>
-          <div class="chips" id="c-wins"></div>
-          <div class="range"><input type="range" id="c-win" min="1280" max="1920" step="10" value="1280" aria-label="Window width"><output id="c-win-out" for="c-win">1280</output></div>
-        </fieldset>
-        <fieldset>
-          <legend>Shipments in the period</legend>
-          <div class="chips" id="c-ns"></div>
-          <div class="range"><input type="range" id="c-n" min="1" max="142" step="1" value="71" aria-label="Shipments in the period"><output id="c-n-out" for="c-n">71</output></div>
-        </fieldset>
-      </div>
-      <div class="ch-anat">
-        <div class="an-box"><p class="an-h">Two slots, enlarged</p><div id="c-anat" role="img" aria-label="Two slots enlarged, with the bar, gap, space between pairs and slot measured"></div></div>
-        <dl class="facts ch-read" id="c-read"></dl>
+        <fieldset><legend>Window width</legend><div class="chips" id="c-wins"></div></fieldset>
+        <fieldset><legend>Client's shipments, all time</legend><div class="chips" id="c-ns"></div></fieldset>
+        <fieldset><legend>Period</legend><div class="chips" id="c-pers"></div></fieldset>
+        <fieldset><legend>Measure</legend><div class="chips" id="c-mss"></div></fieldset>
       </div>
     </section>
 
     <section aria-labelledby="c-h-rules">
-      <h2 id="c-h-rules">Sizing rules</h2>
-      <p class="sub">Each pair of bars sits in a slot. Every slot is the same width, and the bars and gaps are worked out from it.</p>
+      <h2 id="c-h-rules">How it works</h2>
       <div class="table-wrap">
         <table class="rules">
           <thead><tr><th>What</th><th>Rule</th></tr></thead>
           <tbody>
-            <tr><td>Which chart</td><td>Under 100 shipments in the chosen period: a pair for each shipment, oldest to newest. 100 or more: a pair for each calendar month, each the month's average volume and weight. A month with no shipments keeps its slot, empty. Only the number of shipments decides this, not the width.</td></tr>
-            <tr><td>Chart width</td><td>The card's full width. In the prototype that's the window less 268px (the 208px sidebar and the page's padding). There's no maximum and the minimum is 280px. Resizing the window redraws it.</td></tr>
-            <tr><td>Plot area</td><td>The chart width less 38px on the left for the y axis and 64px on the right for the “Avg 54%” label. The 100% line is 22px below the chart's top.</td></tr>
-            <tr><td>Slot</td><td>Plot width ÷ number of pairs: shipments, or months in the monthly chart. Each pair is centred in its slot.</td></tr>
-            <tr><td>Pair</td><td>72% of the slot, at most 48px.</td></tr>
-            <tr><td>Bar</td><td>Pair ÷ 2.19, so at most <b>21.9px</b> (the Figma's 22px bars). Square corners.</td></tr>
-            <tr><td>Gap inside a pair</td><td>Pair less its two bars, about 9% of the pair: at most 4.2px and never under 1px. It reaches 1px from 57 shipments in a 1280 window (67 at 1440, 97 at 1920); from there the pair is two bars plus 1px.</td></tr>
-            <tr><td>Space between pairs</td><td>What's left of the slot: slot − (2 bars + gap). The first and last pairs have half of it at the plot's edges. It has no maximum, so a few shipments spread across the whole width.</td></tr>
-            <tr><td>Full-size bars</td><td>While the slot is at least 66.7px wide: up to 13 pairs in a 1280 window, 16 at 1440 and 23 at 1920. With more, everything shrinks in step.</td></tr>
-            <tr><td>Height</td><td>The plot fills the window's height under the chart: between 210 and 640px. Under the plot there's 28px for the months, 14px more for the year row when there is one, and 30px for the legend. In a short window the plot stays 210px and the page scrolls. (The live chart above keeps it at 300px.)</td></tr>
-            <tr><td>Hover area</td><td>Per shipment: from halfway to the pair before to halfway to the pair after, the plot's full height. Monthly: the whole slot.</td></tr>
+            <tr><td>A shipment's figure</td><td>The higher of its volume and weight used, or the one the Measure menu picks.</td></tr>
+            <tr><td>Bands</td><td>Under 40% (red), 40–69% (blue), 70% and over (green).</td></tr>
+            <tr><td>Line | Bars</td><td>A switch in the title row, left of the Measure and Period menus. Line is picked when the page opens.</td></tr>
+            <tr><td>Under 80 shipments</td><td>In the chosen period: one point (Line) or one bar (Bars) per shipment, oldest to newest, in its band's colour, under the months. Line has the dashed “Avg 54%” line; Bars leaves it out.</td></tr>
+            <tr><td>80 or more</td><td>Shipments are grouped by week, month or quarter: the first that gives <b>at most 54 groups</b> with <b>5 or more shipments each on average</b>. Line: one point per group, at the group's average, in that average's band colour. Bars: one stacked bar per group, counting its shipments in each band, under 40% at the bottom. The Y axis becomes Shipments.</td></tr>
+            <tr><td>Every measure</td><td>The switch at 80 is the same for Volume and Weight, Volume, or Weight, so Line and Bars always change together.</td></tr>
+            <tr><td>Empty groups</td><td>A week, month or quarter with no shipments keeps its place: a gap in the line, an empty slot in Bars.</td></tr>
+            <tr><td>Part groups</td><td>When the period cuts the first or last group short, Bars fades it to 45% and the legend adds “Faded: part week”. Its tooltip gives the days it covers.</td></tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <section aria-labelledby="c-h-sizes">
-      <h2 id="c-h-sizes">Sizes at common widths</h2>
-      <p class="sub">Each cell: bar width · gap inside the pair · space between pairs, in px.</p>
+    <section aria-labelledby="c-h-figs">
+      <h2 id="c-h-figs">The three figures</h2>
+      <p class="sub">Over every shipment in the period, whatever the chart shows. Rounded to whole numbers.</p>
       <div class="table-wrap">
-        <table class="sizes">
-          <thead id="c-sizes-h"></thead>
-          <tbody id="c-sizes"></tbody>
+        <table class="rules">
+          <thead><tr><th>Box</th><th>What it shows</th></tr></thead>
+          <tbody>
+            <tr><td>Under 40% Full</td><td>How many shipments were under 40%. The pill gives their share of all shipments, with a red dot.</td></tr>
+            <tr><td>Unused Space</td><td>All the empty space, added up as containers: the sum of (100 − figure) ÷ 100. Shown as “≈ 65 containers”.</td></tr>
+            <tr><td>Average Space Used</td><td>The mean of every shipment's figure (per shipment, not per group). The same number as Line's “Avg”.</td></tr>
+          </tbody>
         </table>
       </div>
+<pre><code><span class="c">// the step, from 80 shipments: week, month or quarter (weeks run Monday to Sunday)</span>
+for (const step of ['week', 'month', 'quarter']) {
+  groups = splitPeriod(step);
+  if (groups.length &lt;= 54 &amp;&amp; n / groups.length &gt;= 5) break;
+}
+<span class="c">// a shipment's figure (% used) and its band: 0 under 40%, 1 40–69%, 2 70% and over</span>
+const fig  = s =&gt; measure === 'both' ? Math.max(s.volume, s.weight) : s[measure];
+const band = u =&gt; u &lt; 40 ? 0 : u &lt; 70 ? 1 : 2;
+<span class="c">// the three figures</span>
+const under40 = shipments.filter(s =&gt; band(fig(s)) === 0).length;
+const unused  = Math.round(shipments.reduce((a, s) =&gt; a + 1 - fig(s) / 100, 0));   <span class="c">// ≈ containers</span>
+const average = Math.round(shipments.reduce((a, s) =&gt; a + fig(s), 0) / n);         <span class="c">// %</span></code></pre>
     </section>
 
-    <section aria-labelledby="c-h-labels">
-      <h2 id="c-h-labels">Labels and lines</h2>
+    <section aria-labelledby="c-h-layout">
+      <h2 id="c-h-layout">Layout and sizes</h2>
       <div class="table-wrap">
         <table class="rules">
           <thead><tr><th>What</th><th>Rule</th></tr></thead>
           <tbody>
-            <tr><td>Months</td><td>12px #6C6C6C, centred under the month, 19px below the plot (to the text's baseline). Three letters (Jan) when every month is at least 30px wide, otherwise one letter (J). In the per-shipment chart a month is as wide as its shipments' slots and the narrowest month decides for all. Months with no shipments get no label there.</td></tr>
-            <tr><td>Month and year</td><td>“Jan 2025” on the first month and on each January, when the period is 12 months or less and that month is at least 62px wide.</td></tr>
-            <tr><td>Year row</td><td>When the period is longer than 12 months: the year under the first month and under each January, 10.5px #9A9A9A, 33px below the plot.</td></tr>
-            <tr><td>Month ticks</td><td>1 × 5px, #C9C9C9, under the 0% line at the left edge of every month but the first.</td></tr>
-            <tr><td>Y axis</td><td>0, 25, 50, 75 and 100%: 10px #909090, right-aligned 8px left of the plot. Gridlines 1px #EFEFEF; the 0% line #D9D9D9.</td></tr>
-            <tr><td>Average line</td><td>The mean of each shipment's higher figure, volume or weight, so it's the same number in both charts. 1.2px #404040, dashed 3 3, across the plot. “Avg 54%” in 12px semibold #464646, 10px right of the plot.</td></tr>
-            <tr><td>Dashed tops</td><td>Monthly chart only, to show each bar is an average: 1.2px #404040, dashed 3 2, along each bar's top edge, as wide as the bar. Its centre is 0.6px below the top, so it stays inside the bar.</td></tr>
-            <tr><td>Title row</td><td>Monthly chart only: “Monthly averages · 142 shipments”, 13px #6C6C6C, 10px after “Utilisation history”, on the same baseline.</td></tr>
-            <tr><td>Legend</td><td>Centred 14px under the chart: 12px #6C6C6C, 16px between items, 6px from swatch to text. Per shipment: Volume and Weight, with 10px squares with 3px corners. Monthly: Average volume and Average weight, with square swatches that carry the dashed top.</td></tr>
-            <tr><td>Hover</td><td>Both bars of the pair go darker (volume #5E6AF0, weight #F29D55, over 0.12s), and a tooltip shows centred over the pair, 8px above its higher bar.</td></tr>
-            <tr><td>Tooltip</td><td>#1E1E1E, 12/17px white text, 6px 9px padding, 7px corners, kept 8px inside the window. Per shipment: “<b>SILQ-7120064S4</b> · 55% volume · 12% weight”, then “21 Jul 2026 · 40' HQ” in #CFCFCF. Monthly: “<b>Jul 2026</b> · 60% volume · 32% weight”, then “Average of 6 shipments”.</td></tr>
+            <tr><td>Title row</td><td>“Utilisation history”, 20/28px semibold #111111, then the count, 13px #6C6C6C: “142 shipments”, or with the step when grouped (“Monthly averages · 142 shipments” in Line, “Monthly · 142 shipments” in Bars). On the right, 8px apart: Line | Bars, Measure, Period.</td></tr>
+            <tr><td>Line | Bars</td><td>30px tall, 1px #B1B1B1 border, 5px corners, 14px medium #6C6C6C on white. Picked: #EBEDFF fill, #334BFA border, #293CC8 text.</td></tr>
+            <tr><td>Figures</td><td>One strip, 84px tall, 14px under the title row: three equal boxes with a 1px #D5D5D5 border and dividers, 8px corners, 12px 16px 8px padding. Label 12px with its first word #6C6C6C; number 32/40px regular #202020; pill 12px, 1px #D5D5D5 border, 2px 8px padding.</td></tr>
+            <tr><td>Axis key</td><td>Over the plot on the right: “X-axis Month · Y-axis Container utilisation (%)”, 11px medium capitals, the labels #9A9A9A. X names what a point stands for (shipment, week, month, quarter); Y says Shipments in grouped Bars.</td></tr>
+            <tr><td>Plot</td><td>The card's full width. 38px on the left for the Y axis; on the right 64px in Line (for “Avg 54%”), 16px in Bars. Top line 22px below the chart's top. The height fills the window, 210–640px (the live chart keeps 300px).</td></tr>
+            <tr><td>Y axis</td><td>0–100% in steps of 25, or in grouped Bars a count in steps of 5, 10, 20, 25, 50, 100… so there are at most 5 lines. 10px #909090; gridlines 1px #EFEFEF, the 0 line #D9D9D9.</td></tr>
+            <tr><td>Marks</td><td>Each point gets an equal slot: plot width ÷ points. Bars: 60% of the slot, at most 32px, the parts 1px apart (per shipment: 50%, at most 22px). Dots: radius 32% of the slot, 3–4.5px, ringed 1.5px #5A5E70 on a white halo. The line is 2px #5A5E70, a smooth curve that never overshoots a point.</td></tr>
+            <tr><td>X labels</td><td>Weeks: the first day (“6 Oct”) when the slot is 44px or wider, else the month at its first week. Months: three letters, one letter under 30px. Quarters: Q1–Q4. The year under the first label and at each change, 10.5px #9A9A9A.</td></tr>
+            <tr><td>Legend</td><td>Centred 14px under the chart, 12px #6C6C6C: the three bands with their counts in #9A9A9A. Grouped Line counts points by their average (“Average under 40% 2 months”).</td></tr>
+            <tr><td>Hover</td><td>The whole slot. Line: the dot grows 1.4× and a dashed #BDBDBD guide runs down the plot. Bars: the bar goes darker. The tooltip sits 8px above the point or bar: #1E1E1E, 12/17px white, 6px 9px padding, 7px corners. Grouped: the dates, the shipments, the average (Line) and the split across bands. Per shipment: its reference, figures, band, date and container.</td></tr>
           </tbody>
         </table>
       </div>
-    </section>
-
-    <section aria-labelledby="c-h-maths">
-      <h2 id="c-h-maths">The maths</h2>
-      <p class="sub">The same sums as the prototype's <code>insPairSvg</code> and <code>insMonthSvg</code>, in <code>container-utilisation.html</code>.</p>
-<pre><code>const W = chartWidth;                          <span class="c">// the card's width: the window − 268 in the prototype</span>
-const left = 38, right = 64, top = 22;
-const plotW = W - left - right;
-const pairs = monthly ? monthsInPeriod : shipments.length;   <span class="c">// monthly when shipments.length &gt;= 100</span>
-
-const slot = plotW / pairs;
-const pair = Math.min(48, slot * 0.72);
-const bar  = pair / 2.19;                      <span class="c">// 21.9px at most</span>
-const gap  = Math.max(1, pair - 2 * bar);      <span class="c">// 4.2px at most, 1px at least</span>
-const centre = i =&gt; left + slot * (i + 0.5);   <span class="c">// the middle of pair i</span>
-<span class="c">// volume bar: from centre(i) − gap/2 − bar, weight bar: from centre(i) + gap/2, each bar wide</span>
-
-const below = 28 + (monthsInPeriod &gt; 12 ? 14 : 0) + 30;   <span class="c">// months, year row, legend</span>
-const plotH = Math.max(210, Math.min(640, roomBelowChartTop - top - below));
-const y = pct =&gt; top + plotH * (1 - pct / 100);</code></pre>
     </section>
 
     <section aria-labelledby="c-h-col">
@@ -603,7 +613,7 @@ const y = pct =&gt; top + plotH * (1 - pct / 100);</code></pre>
       <div class="sw" id="c-swatches"></div>
       <ul class="notes">
         <li>Type is Inter, with figures that line up (<code>tabular-nums</code>).</li>
-        <li>The switch to monthly goes by the number of shipments, not the width. Just under it, 99 shipments in a 1280 window give 3px bars with about 2px between pairs.</li>
+        <li>The live chart runs the prototype's own functions (<code>bdPlan</code>, <code>insLineSvg</code>, <code>insBandSvg</code>, <code>insPairSvg</code>, <code>bdStats</code>), copied unchanged from <code>container-utilisation.html</code>.</li>
       </ul>
     </section>
   </section>
@@ -816,192 +826,250 @@ document.querySelector('#ic-anim').innerHTML = ContainerAnimation.draw(37 / 76, 
   $('#anim').addEventListener('tabshown', () => requestAnimationFrame(() => A.play($('#a-art'))));
 })();
 
-/* ---------- Tab 3: the history chart ---------- */
-/* Drawn with the prototype's own sums (insPairSvg and insMonthSvg in container-utilisation.html), at the chart's real width and
-   then scaled to fit. The sample is the prototype's 100+ client (SHIPS_100): 142 shipments, Jan 2025 to Oct 2026, the same
-   generator, so the figures match the prototype and the Figma. The slider keeps the latest n of them, over All time. */
+/* ---------- Tab 3: the history chart (Bands) ---------- */
+/* The Analytics card, drawn by the prototype's own code: everything between "From the prototype" and "End" is copied unchanged from
+   container-utilisation.html (v133). The lines after it stand in for the prototype's state and periods. The card is drawn at the chart's
+   real width (the window less 284px: the sidebar and the page's padding) and then scaled to fit. */
 (function(){
-  const $ = s => document.querySelector(s);
-  const MO = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-  const SZL = { '20GP': "20' GP", '40GP': "40' GP", '40HQ': "40' HQ" };
-  const VOL = '#7681FC', WT = '#F9B474';
-  const SIDE = 268, GL = 38, GR = 64, TOP = 22, PLOT_H = 300, MONTHLY = 100, NOW = 22;
-  const SHIPS = (() => {
-    const sd = s => () => { s = (s + 0x6D2B79F5) | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
-    const rnd = sd(7112537), r2 = sd(20261116), out = [], nx = {};
-    const lv = [40,35,46,38,33,44,39,48,42,37, 52,60,46,38,55,68,48,42,58,34,50,44], ct = [2,2,3,2,3,3,2,4,3,3, 3,2,4,2,5,3,6,4,3,5,4,3].map(c => c * 2);
-    const pj = ['SILQ-7061148','SILQ-7066402','SILQ-7072915','SILQ-7077360','SILQ-7083027','SILQ-7089514','SILQ-7110288','SILQ-7104412','SILQ-7098731','SILQ-7120064','SILQ-7093310','SILQ-7116725','SILQ-7101589','SILQ-7108843'], ty = ['40HQ','40HQ','40GP','20GP'];
-    lv.forEach((l, m) => {
-      Array.from({ length: ct[m] }, () => 1 + Math.floor(rnd() * 27)).sort((a, b) => a - b).forEach(d => {
-        const p = pj[(m < 10 ? 0 : 6) + Math.floor(rnd() * (m < 10 ? 6 : 8))], t = ty[Math.floor(rnd() * ty.length)], v = Math.max(8, Math.min(96, Math.round(l + (rnd() - .5) * 46))); nx[p] = (nx[p] || 0) + 1;
-        out.push([p + 'S' + nx[p], d, m, t, v, t === '20GP' && v < 45 ? Math.round(84 + r2() * 13) : Math.max(3, Math.round(v * (.14 + r2() * .42)))]);
-      });
+  const root = document.getElementById('chart');
+  const $ = s => root.querySelector(s);
+  const S = { route: 'insights', hist: 'many', lots: 3, hPer: 'all', hMs: 'vw', scrN: 142, bdLn: true };
+
+  /* ----- From the prototype ----- */
+const HMONTHS=[['Jan',2025],['Feb',2025],['Mar',2025],['Apr',2025],['May',2025],['Jun',2025],['Jul',2025],['Aug',2025],['Sep',2025],['Oct',2025],['Nov',2025],['Dec',2025],['Jan',2026],['Feb',2026],['Mar',2026],['Apr',2026],['May',2026],['Jun',2026],['Jul',2026],['Aug',2026],['Sep',2026],['Oct',2026]];
+const shipsMany=total=>{
+  const sd=s=>()=>{ s=(s+0x6D2B79F5)|0; let t=Math.imul(s^s>>>15,1|s); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; };
+  const rnd=sd(7112537), r2=sd(20261116), out=[], nx={};
+  const lv=[40,35,46,38,33,44,39,48,42,37, 52,60,46,38,55,68,48,42,58,34,50,44], base=[2,2,3,2,3,3,2,4,3,3, 3,2,4,2,5,3,6,4,3,5,4,3], k=Math.floor(total/base.reduce((a,c)=>a+c,0)), ct=base.map(c=>c*k);
+  for(let i=0,r=total-ct.reduce((a,c)=>a+c,0);i<r;i++) ct[ct.length-1-i%ct.length]++;
+  const pj=['SILQ-7061148','SILQ-7066402','SILQ-7072915','SILQ-7077360','SILQ-7083027','SILQ-7089514','SILQ-7110288','SILQ-7104412','SILQ-7098731','SILQ-7120064','SILQ-7093310','SILQ-7116725','SILQ-7101589','SILQ-7108843'], ty=['40HQ','40HQ','40GP','20GP'];
+  lv.forEach((l,m)=>{
+    Array.from({length:ct[m]},()=>1+Math.floor(rnd()*27)).sort((a,b)=>a-b).forEach(d=>{
+      const p=pj[(m<10?0:6)+Math.floor(rnd()*(m<10?6:8))], t=ty[Math.floor(rnd()*ty.length)], v=Math.max(8,Math.min(96,Math.round(l+(rnd()-.5)*46))); nx[p]=(nx[p]||0)+1;
+      out.push([p+'S'+nx[p],d,m,t,v,t==='20GP'&&v<45?Math.round(84+r2()*13):Math.max(3,Math.round(v*(.14+r2()*.42)))]);
     });
-    return out;
-  })();
-  const yr = m => 2025 + Math.floor(m / 12);
-  const f1 = v => v.toFixed(1);
-  const mean = (l, i) => Math.round(l.reduce((a, x) => a + x[i], 0) / l.length);
-  const esc = s => s.replace(/"/g, '&quot;');
+  });
+  return out;
+};
+const SHIPS_100=shipsMany(142), SHIPS_BIG={142:SHIPS_100}, shipsBig=n=>SHIPS_BIG[n]||(SHIPS_BIG[n]=shipsMany(n));
+const NOW=HMONTHS.length;
+const DAY=864e5, MON3=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const mStart=m=>Date.UTC(HMONTHS[0][1],MON3.indexOf(HMONTHS[0][0])+m,1);
+const SZL={'20GP':"20' GP",'40GP':"40' GP",'40HQ':"40' HQ"};
+const shipT=x=>mStart(x[2])+(x[1]-1)*DAY;
+const TM_CAL='<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M10.6667 2V4.66667M5.33333 2V4.66667M2.66667 7.33333H13.3333M2.66667 4.66667C2.66667 4.31304 2.80714 3.97391 3.05719 3.72386C3.30724 3.47381 3.64638 3.33333 4 3.33333H12C12.3536 3.33333 12.6928 3.47381 12.9428 3.72386C13.1929 3.97391 13.3333 4.31304 13.3333 4.66667V12.6667C13.3333 13.0203 13.1929 13.3594 12.9428 13.6095C12.6928 13.8595 12.3536 14 12 14H4C3.64638 14 3.30724 13.8595 3.05719 13.6095C2.80714 13.3594 2.66667 13.0203 2.66667 12.6667V4.66667Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#202020"/></svg>';
+const TM_CHEV='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M5 7.5L10 12.5L15 7.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#202020"/></svg>';
+const HMEAS=[['vw','Volume and Weight'],['v','Volume'],['w','Weight']];
+const TM_BARS='<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2.67 2.67V12C2.67 12.74 3.26 13.33 4 13.33H13.33M6 10.67V8.67M8.67 10.67V5.33M11.33 10.67V7.33" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#202020"/></svg>';
+const msK=()=>S.hMs==='vw'?1:2;
+const msVal=(v,w)=>S.hMs==='v'?v:S.hMs==='w'?w:Math.max(v,w);
+const msTip=(v,w)=>S.hMs==='v'?`${v}% volume`:S.hMs==='w'?`${w}% weight`:`${v}% volume · ${w}% weight`;
+const msBars=(bar,xc,v,w,bw,gap,slot)=>{ if(S.hMs==='vw') return bar(xc-gap/2-bw,v,'pv',bw)+bar(xc+gap/2,w,'pw',bw); const b=Math.min(22,slot*.5); return S.hMs==='v'?bar(xc-b/2,v,'pv',b):bar(xc-b/2,w,'pw',b); };
+const msWhat=()=>S.hMs==='v'?'Volume':S.hMs==='w'?'Weight':'Volume and weight';
+const msAvg=a=>S.hMs==='vw'?`On average the higher of the two is ${a}%`:`On average ${a}%`;
+const msSide=()=>S.hMs==='vw'?', side by side':'';
+const axI=x=>`<svg width="11" height="11" viewBox="0 0 11 11" aria-hidden="true"><path d="M1 0V10" stroke="${x?'#D0D0D0':'#202020'}" stroke-width="1.6"/><path d="M1 10H11" stroke="${x?'#202020':'#D0D0D0'}" stroke-width="1.6"/></svg>`;
+function axKey(k,n){ const e=$('#in-axk'); if(!e) return;
+  const st=k==='bd'||k==='ln'&&lnAvg(n)?bdPlan().st:'', x=st?BD_NM[st][2]:k==='wk'?'week':k==='mo'?'month':'shipment', y=k==='bd'?'Shipments':'Container utilisation (%)';
+  e.innerHTML=`<span>${axI(1)}<span class="ak-l">X-axis</span>${x[0].toUpperCase()+x.slice(1)}</span><span>${axI(0)}<span class="ak-l">Y-axis</span>${y}</span>`; }
+const IN_MONTHLY=80; /* 80 or more shipments in the period: Average / Scroll take over (designer, 3 Dec, v108; it was 100) */
+const IN_ONE=120;
+const inLim=()=>S.hMs==='vw'||S.lots===3?IN_MONTHLY:IN_ONE;
+const BD_MAX=54, BD_MIN=5, BD_L=['Under 40%','40–69%','70% and over'], bdV=u=>u<40?0:u<70?1:2, bdOf=x=>bdV(msVal(x[4],x[5]));
+const bdEach=n=>n<inLim()&&S.lots===3&&S.hist==='many';
+const BD_NM={week:['Weekly','weeks','week'],month:['Monthly','months','month'],quarter:['Quarterly','quarters','quarter']};
+function bdBuckets(st,t0,t1){ const out=[];
+  if(st==='week'){ for(let s=t0-((new Date(t0).getUTCDay()+6)%7)*DAY;s<t1;s+=7*DAY) out.push({s,e:s+7*DAY}); }
+  else { const k=st==='month'?1:3, d0=new Date(t0); let y=d0.getUTCFullYear(), m=Math.floor(d0.getUTCMonth()/k)*k;
+    for(;;){ const s=Date.UTC(y,m,1); if(s>=t1) break; out.push({s,e:Date.UTC(y,m+k,1)}); m+=k; if(m>=12){ m-=12; y++; } } }
+  out.forEach(b=>{ b.part=b.s<t0||b.e>t1; b.cs=Math.max(b.s,t0); b.ce=Math.min(b.e,t1); b.n=0; b.bd=[0,0,0]; b.u=0; }); return out; }
+function bdPlan(){ const list=hShips(null), n=list.length, {t0,t1}=perWin(); let p=null;
+  for(const st of ['week','month','quarter']){ p={st,bs:bdBuckets(st,t0,t1)}; if(p.bs.length<=BD_MAX&&n/p.bs.length>=BD_MIN) break; }
+  const tot=[0,0,0]; let i=0, sum=0, un=0;
+  list.forEach(x=>{ const t=shipT(x), u=msVal(x[4],x[5]), j=bdOf(x); while(i<p.bs.length-1&&t>=p.bs[i].e) i++; p.bs[i].n++; p.bs[i].bd[j]++; p.bs[i].u+=u; tot[j]++; sum+=u; un+=1-u/100; });
+  return {...p,n,tot,avg:Math.round(sum/n),un:Math.round(un)}; }
+const bdTtl=(st,b)=>{ const s=new Date(b.cs), e=new Date(b.ce-DAY);
+  if(st==='week') return wkTxt(b.s,b.cs,b.ce-DAY)+(b.part?' · part week':'');
+  if(st==='month') return `${MON3[s.getUTCMonth()]} ${s.getUTCFullYear()}`+(b.part?` · ${s.getUTCDate()}–${e.getUTCDate()} only`:'');
+  const q=new Date(b.s); return `Q${Math.floor(q.getUTCMonth()/3)+1} ${q.getUTCFullYear()}`+(b.part?` · ${s.getUTCMonth()===e.getUTCMonth()?MON3[s.getUTCMonth()]:`${MON3[s.getUTCMonth()]}–${MON3[e.getUTCMonth()]}`} only`:''); };
+const bdSeg=()=>`<span class="bd-sg" role="group" aria-label="Chart type"><button type="button" data-bd-ln="1" aria-pressed="${S.bdLn}">Line</button><button type="button" data-bd-ln="0" aria-pressed="${!S.bdLn}">Bars</button></span>`;
+const bdStats=P=>{ const f=v=>v.toLocaleString('en-GB');
+  /* v129: three stat boxes (see .bd-bx); each box's hover text says a little more */
+  return `<div class="bd-bx" role="group" aria-label="Figures">`
+    +`<div title="${f(P.tot[0])} of ${f(P.n)} shipments were under 40% full"><span class="bx-l"><span>Under 40%</span> Full</span><span class="bx-v"><b>${f(P.tot[0])}</b><span class="bx-p"><i aria-hidden="true"></i>${Math.round(P.tot[0]/P.n*100)}% of shipments</span></span></div>`
+    +`<div title="All the empty space, added up"><span class="bx-l"><span>Unused</span> Space</span><span class="bx-v"><b>≈ ${f(P.un)}</b><span class="bx-p">container${P.un===1?'':'s'}</span></span></div>`
+    +`<div title="${S.hMs==='vw'?'Higher of volume and weight':S.hMs==='v'?'Volume':'Weight'}"><span class="bx-l"><span>Average</span> Space Used</span><span class="bx-v"><b>${P.avg}%</b></span></div></div>`; };
+const bdLg=(P,ea)=>BD_L.map((l,j)=>`<li><i class="bd${j}"></i>${l} <span class="bd-n">${P.tot[j].toLocaleString('en-GB')}</span></li>`).join('')
+  +(!ea&&P.bs.some(b=>b.part)?`<li><i class="bd0 pt"></i>Faded: part ${BD_NM[P.st][2]}</li>`:'');
+function insBandSvg(W,T){
+  const P=bdPlan(), {st,bs,n}=P, f1=v=>v.toFixed(1), gl=38, gr=16, top=22, H=insPlotH(W,T,28+14+30), base=top+H, plotW=W-gl-gr, slot=plotW/bs.length, bw=Math.min(32,slot*.6);
+  const mx=Math.max(1,...bs.map(b=>b.n)), stp=[5,10,20,25,50,100,200,250,500,1000,2000,2500,5000].find(v=>mx/v<=5)||10000, yMax=Math.ceil(mx/stp)*stp, y=v=>base-H*v/yMax;
+  let grid='', cols='', labels='', pm=-1, py=-1;
+  for(let v=0;v<=yMax;v+=stp) grid+=`<path d="M${gl} ${f1(y(v))}H${f1(W-gr)}" stroke="${v?'#EFEFEF':'#D9D9D9'}"/><text x="${gl-8}" y="${f1(y(v)+3.5)}" text-anchor="end" class="in-ax">${v.toLocaleString('en-GB')}</text>`;
+  bs.forEach((b,i)=>{ const x0=gl+slot*i, xc=x0+slot/2; let acc=0, segs='';
+    b.bd.forEach((c,j)=>{ if(!c) return; const v=c, y1=y(acc), y2=y(acc+v); acc+=v;
+      segs+=`<rect class="ic-b bd${j}" x="${f1(xc-bw/2)}" y="${f1(y2+1)}" width="${f1(bw)}" height="${f1(Math.max(0,y1-y2-1))}"/>`; });
+    const tip=`<b>${bdTtl(st,b)}</b> · ${b.n.toLocaleString('en-GB')} shipment${b.n===1?'':'s'}`+(b.n?'<br>'+b.bd.map((c,j)=>`<i class="bd${j}"></i>${BD_L[j]}: ${c.toLocaleString('en-GB')} (${Math.round(c/b.n*100)}%)`).join('<br>'):'');
+    cols+=`<g class="ic${b.part?' pt':''}">${segs}<rect class="hc-hit" x="${f1(x0)}" y="${top}" width="${f1(slot)}" height="${H}" data-tx="${f1(xc)}" data-ty="${f1(y(b.n))}" data-tip="${tip.replace(/"/g,'&quot;')}"/></g>`;
+    /* labels: a week's first day when there's room, else the month at the first week that starts in it; months; quarters. The year under the first and at each change */
+    const d=new Date(b.cs), yy=d.getUTCFullYear(), m=d.getUTCMonth(), wn=st==='week'&&slot<44, lx=wn?x0+2:xc, an=wn?'start':'middle';
+    const lab=st==='week'?(slot>=44?`${d.getUTCDate()} ${MON3[m]}`:m!==pm?MON3[m]:''):st==='month'?(slot<30?MON3[m][0]:MON3[m]):`Q${Math.floor(new Date(b.s).getUTCMonth()/3)+1}`;
+    if(lab) labels+=`<text x="${f1(lx)}" y="${base+19}" text-anchor="${an}" class="in-mo">${lab}</text>`;
+    if(yy!==py) labels+=`<text x="${f1(lx)}" y="${base+33}" text-anchor="${an}" class="in-yr">${yy}</text>`;
+    pm=m; py=yy; });
+  return `<svg class="in-svg" viewBox="0 0 ${W} ${base+42}" width="${W}" height="${base+42}" data-bd="${st}|${bs.length}|${f1(slot)}" data-cap="${BD_NM[st][0]} · ${n.toLocaleString('en-GB')} shipments" role="img" aria-label="Shipments each ${BD_NM[st][2]} over ${bs.length} ${BD_NM[st][1]}, split by ${msWhat().toLowerCase()} used: ${P.tot[0]} under 40%, ${P.tot[1]} 40 to 69% and ${P.tot[2]} 70% or more, of ${n}.">
+    ${grid}${cols}${labels}</svg>`;
+}
+const lnAvg=n=>n>=IN_MONTHLY;
+const lnOn=n=>S.lots===3&&S.bdLn&&(lnAvg(n)||S.hist==='many');
+const monoD=p=>{ const n=p.length, f1=v=>v.toFixed(1), d=[], m=[];
+  for(let k=0;k<n-1;k++) d.push((p[k+1][1]-p[k][1])/(p[k+1][0]-p[k][0]));
+  m[0]=d[0]; m[n-1]=d[n-2]; for(let k=1;k<n-1;k++) m[k]=d[k-1]*d[k]<=0?0:(d[k-1]+d[k])/2;
+  for(let k=0;k<n-1;k++){ if(!d[k]){ m[k]=m[k+1]=0; continue; } const a=m[k]/d[k], b=m[k+1]/d[k], q=a*a+b*b; if(q>9){ const t=3/Math.sqrt(q); m[k]=t*a*d[k]; m[k+1]=t*b*d[k]; } }
+  let s=`M${f1(p[0][0])} ${f1(p[0][1])}`;
+  for(let k=0;k<n-1;k++){ const h=(p[k+1][0]-p[k][0])/3; s+=`C${f1(p[k][0]+h)} ${f1(p[k][1]+m[k]*h)} ${f1(p[k+1][0]-h)} ${f1(p[k+1][1]-m[k+1]*h)} ${f1(p[k+1][0])} ${f1(p[k+1][1])}`; }
+  return s; };
+const lnLg=(P,la)=>{ const c=la?[0,1,2].map(j=>P.bs.filter(b=>b.n&&bdV(Math.round(b.u/b.n))===j).length):P.tot;
+  return BD_L.map((l,j)=>`<li><i class="ln-k bd${j}"></i>${la?'Average '+l.toLowerCase():l} <span class="bd-n">${c[j].toLocaleString('en-GB')}${la?' '+BD_NM[P.st][c[j]===1?2:1]:''}</span></li>`).join(''); };
+function insLineSvg(W,T){
+  const list=hShips(null), n=list.length, la=lnAvg(n), f1=v=>v.toFixed(1), fm=v=>v.toLocaleString('en-GB'), gl=38, gr=64, top=22, plotW=W-gl-gr;
+  const avg=Math.round(list.reduce((a,x)=>a+msVal(x[4],x[5]),0)/n), cnt=[0,0,0];
+  let grid='', labels='', pts, H, base, slot, ht, st='', yrs=false;
+  if(la){ const P=bdPlan(); st=P.st; H=insPlotH(W,T,28+14+30); base=top+H; slot=plotW/P.bs.length; ht=base+42; const y=v=>top+H*(1-v/100); let pm=-1, py=-1;
+    pts=P.bs.map((b,i)=>{ const x0=gl+slot*i, xc=x0+slot/2, d=new Date(b.cs), yy=d.getUTCFullYear(), m=d.getUTCMonth(), wn=st==='week'&&slot<44, lx=wn?x0+2:xc, an=wn?'start':'middle';
+      const lab=st==='week'?(slot>=44?`${d.getUTCDate()} ${MON3[m]}`:m!==pm?MON3[m]:''):st==='month'?(slot<30?MON3[m][0]:MON3[m]):`Q${Math.floor(new Date(b.s).getUTCMonth()/3)+1}`;
+      if(lab) labels+=`<text x="${f1(lx)}" y="${base+19}" text-anchor="${an}" class="in-mo">${lab}</text>`;
+      if(yy!==py) labels+=`<text x="${f1(lx)}" y="${base+33}" text-anchor="${an}" class="in-yr">${yy}</text>`;
+      if(i&&st!=='week') labels+=`<path d="M${f1(x0)} ${base}v5" stroke="#C9C9C9"/>`;
+      pm=m; py=yy;
+      if(!b.n) return {x:xc,x0,x1:x0+slot,ty:base,tip:`<b>${bdTtl(st,b)}</b> · No shipments`};
+      const u=Math.round(b.u/b.n), j=bdV(u); cnt[j]++;
+      return {x:xc,y:y(u),j,x0,x1:x0+slot,ty:y(u),tip:`<b>${bdTtl(st,b)}</b> · ${fm(b.n)} shipment${b.n===1?'':'s'}<br>Average ${u}%<br>`+b.bd.map((c,k)=>`<i class="ln-k bd${k}"></i>${BD_L[k]}: ${fm(c)} (${Math.round(c/b.n*100)}%)`).join('<br>')}; });
+  } else { const {m0,m1}=perWin(), nm=m1-m0; yrs=nm>12; H=insPlotH(W,T,28+(yrs?14:0)+30); base=top+H; slot=plotW/n; ht=base+28+(yrs?14:0); const y=v=>top+H*(1-v/100);
+    const xs=list.map((x,i)=>gl+slot*(i+.5)), hx=i=>i?(xs[i-1]+xs[i])/2:gl, hx1=i=>i<n-1?(xs[i]+xs[i+1])/2:gl+plotW;
+    pts=list.map((x,i)=>{ const u=msVal(x[4],x[5]), j=bdOf(x); cnt[j]++;
+      return {x:xs[i],y:y(u),j,x0:hx(i),x1:hx1(i),ty:y(u),tip:`<b>${x[0]}</b> · ${msTip(x[4],x[5])}<br><i class="ln-k bd${j}"></i>${BD_L[j]}<br><span>${x[1]} ${HMONTHS[x[2]][0]} ${HMONTHS[x[2]][1]} · ${SZL[x[3]]}</span>`}; });
+    const groups=[]; for(let m=m0;m<m1;m++){ const idx=list.map((x,i)=>x[2]===m?i:-1).filter(i=>i>=0); if(idx.length) groups.push([m,hx(idx[0]),hx1(idx[idx.length-1])]); }
+    const short=Math.min(...groups.map(g=>g[2]-g[1]))<30;
+    groups.forEach(([m,x0,x1],k)=>{ const mo=HMONTHS[m][0], t=short?mo[0]:!yrs&&(k===0||mo==='Jan')&&x1-x0>=62?`${mo} ${HMONTHS[m][1]}`:mo;
+      labels+=`<text x="${f1((x0+x1)/2)}" y="${base+19}" text-anchor="middle" class="in-mo">${t}</text>${k?`<path d="M${f1(x0)} ${base}v5" stroke="#C9C9C9"/>`:''}`;
+      if(yrs&&(k===0||mo==='Jan')) labels+=`<text x="${f1((x0+x1)/2)}" y="${base+33}" text-anchor="middle" class="in-yr">${HMONTHS[m][1]}</text>`; }); }
+  const y=v=>top+H*(1-v/100), r=Math.max(3,Math.min(4.5,slot*.32));
+  [0,25,50,75,100].forEach(v=>{ grid+=`<path d="M${gl} ${f1(y(v))}H${f1(W-gr)}" stroke="${v?'#EFEFEF':'#D9D9D9'}"/><text x="${gl-8}" y="${f1(y(v)+3.5)}" text-anchor="end" class="in-ax">${v}%</text>`; });
+  const segs=[]; let cur=[]; pts.forEach(p=>{ if(p.y===undefined){ if(cur.length) segs.push(cur); cur=[]; } else cur.push([p.x,p.y]); }); if(cur.length) segs.push(cur);
+  const line=segs.filter(g=>g.length>1).map(g=>`<path class="ln-p" d="${monoD(g)}"/>`).join('');
+  const dots=pts.map(p=>`<g class="ic">${p.y===undefined?'':`<path class="ln-g" d="M${f1(p.x)} ${top}V${base}"/><circle class="ln-h" cx="${f1(p.x)}" cy="${f1(p.y)}" r="${f1(r+1.5)}"/><circle class="ln-d bd${p.j}" cx="${f1(p.x)}" cy="${f1(p.y)}" r="${f1(r)}"/>`}<rect class="hc-hit" x="${f1(p.x0)}" y="${top}" width="${f1(p.x1-p.x0)}" height="${H}" data-tx="${f1(p.x)}" data-ty="${f1(p.ty)}" data-tip="${p.tip.replace(/"/g,'&quot;')}"/></g>`).join('');
+  const ya=f1(y(avg)), what=S.hMs==='vw'?'the higher of volume and weight':msWhat().toLowerCase();
+  const aria=la?`${BD_NM[st][0]} average of ${what} used by ${n} shipments, over ${pts.length} ${BD_NM[st][1]}, as a line. Each point is coloured by its average: ${cnt[0]} under 40%, ${cnt[1]} 40 to 69% and ${cnt[2]} 70% or more.`
+    :`${what[0].toUpperCase()+what.slice(1)} used by each of ${S.hPer==='n'?`the latest ${n} shipments`:`${n} shipments ${S.hPer==='r'?rgFor():S.hPer==='all'?'so far':`in the last ${S.hPer} months`}`}, oldest to newest, as a line. Each point is coloured by space used: ${cnt[0]} under 40%, ${cnt[1]} 40 to 69% and ${cnt[2]} 70% or more.`;
+  return `<svg class="in-svg" viewBox="0 0 ${W} ${ht}" width="${W}" height="${ht}" data-ln="${la?st:'each'}|${pts.length}|${f1(slot)}"${la?` data-cap="${BD_NM[st][0]} averages · ${fm(n)} shipments"`:''} role="img" aria-label="${aria} ${msAvg(avg)} per shipment.">
+    ${grid}<path d="M${gl} ${ya}H${f1(W-gr)}" stroke="#404040" stroke-width="1.2" stroke-dasharray="3 3"/><text x="${f1(W-gr+10)}" y="${f1(+ya+4)}" class="in-avg">Avg ${avg}%</text>${line}${dots}${labels}</svg>`;
+}
+const wkTxt=(t,t0=t,t1=t+6*DAY)=>{ const a=new Date(Math.max(t,t0)), b=new Date(Math.min(t+6*DAY,t1)), [d0,m0,y0]=[a.getUTCDate(),MON3[a.getUTCMonth()],a.getUTCFullYear()], [d1,m1,y1]=[b.getUTCDate(),MON3[b.getUTCMonth()],b.getUTCFullYear()];
+  return y0!==y1?`${d0} ${m0} ${y0} – ${d1} ${m1} ${y1}`:m0!==m1?`${d0} ${m0} – ${d1} ${m1} ${y1}`:d0===d1?`${d0} ${m1} ${y1}`:`${d0}–${d1} ${m1} ${y1}`; };
+function insPairSvg(W,T){
+  const list=hShips(null), n=list.length, ea=bdEach(n), {m0,m1}=perWin(), nm=m1-m0, yrs=nm>12, f1=v=>v.toFixed(1), gl=38, gr=ea?16:64, top=22, H=insPlotH(W,T,28+(yrs?14:0)+30), base=top+H, plotW=W-gl-gr, y=v=>top+H*(1-v/100);
+  const slot=plotW/n, pair=Math.min(48,slot*.72), bw=pair/2.19, gap=Math.max(1,pair-2*bw), xs=list.map((x,i)=>gl+slot*(i+.5)), eb=Math.min(22,slot*.5), ec=[0,1,2].map(j=>list.filter(x=>bdOf(x)===j).length);
+  const hx=i=>i?(xs[i-1]+xs[i])/2:gl, hx1=i=>i<n-1?(xs[i]+xs[i+1])/2:gl+plotW;
+  const bar=(x0,v,cls,b=bw)=>`<rect class="ic-b ${cls}" x="${f1(x0)}" y="${f1(y(v))}" width="${f1(b)}" height="${f1(base-y(v))}"/>`;
+  const avg=Math.round(list.reduce((a,x)=>a+msVal(x[4],x[5]),0)/n);
+  let grid='', cols='', labels='';
+  [0,25,50,75,100].forEach(v=>{ grid+=`<path d="M${gl} ${f1(y(v))}H${f1(W-gr)}" stroke="${v?'#EFEFEF':'#D9D9D9'}"/><text x="${gl-8}" y="${f1(y(v)+3.5)}" text-anchor="end" class="in-ax">${v}%</text>`; });
+  list.forEach((x,i)=>{ const j=bdOf(x), tip=`<b>${x[0]}</b> · ${msTip(x[4],x[5])}${ea?`<br><i class="bd${j}"></i>${BD_L[j]}`:''}<br><span>${x[1]} ${HMONTHS[x[2]][0]} ${HMONTHS[x[2]][1]} · ${SZL[x[3]]}</span>`;
+    cols+=`<g class="ic">${ea?bar(xs[i]-eb/2,msVal(x[4],x[5]),'bd'+j,eb):msBars(bar,xs[i],x[4],x[5],bw,gap,slot)}<rect class="hc-hit" x="${f1(hx(i))}" y="${top}" width="${f1(hx1(i)-hx(i))}" height="${H}" data-tx="${f1(xs[i])}" data-ty="${f1(y(msVal(x[4],x[5])))}" data-tip="${tip.replace(/"/g,'&quot;')}"/></g>`; });
+  const groups=[]; for(let m=m0;m<m1;m++){ const idx=list.map((x,i)=>x[2]===m?i:-1).filter(i=>i>=0); if(idx.length) groups.push([m,hx(idx[0]),hx1(idx[idx.length-1])]); }
+  const short=Math.min(...groups.map(g=>g[2]-g[1]))<30;
+  groups.forEach(([m,x0,x1],k)=>{ const mo=HMONTHS[m][0], t=short?mo[0]:!yrs&&(k===0||mo==='Jan')&&x1-x0>=62?`${mo} ${HMONTHS[m][1]}`:mo;
+    labels+=`<text x="${f1((x0+x1)/2)}" y="${base+19}" text-anchor="middle" class="in-mo">${t}</text>${k?`<path d="M${f1(x0)} ${base}v5" stroke="#C9C9C9"/>`:''}`;
+    if(yrs&&(k===0||mo==='Jan')) labels+=`<text x="${f1((x0+x1)/2)}" y="${base+33}" text-anchor="middle" class="in-yr">${HMONTHS[m][1]}</text>`; });
+  const ya=f1(y(avg));
+  return `<svg class="in-svg" viewBox="0 0 ${W} ${base+28+(yrs?14:0)}" width="${W}" height="${base+28+(yrs?14:0)}"${ea?` data-ea="${n}"`:''} role="img" aria-label="${ea&&S.hMs==='vw'?'The higher of volume and weight':msWhat()} used by each of ${S.hPer==='n'?`the latest ${n} shipments`:`${n} shipments ${S.hPer==='r'?rgFor():`in the last ${nm} months`}`}, oldest to newest${ea?`, one bar each, coloured by space used: ${ec[0]} under 40%, ${ec[1]} 40 to 69% and ${ec[2]} 70% or more`:msSide()}. ${msAvg(avg)}.">
+    ${grid}${cols}${ea?'':`<path d="M${gl} ${ya}H${f1(W-gr)}" stroke="#404040" stroke-width="1.2" stroke-dasharray="3 3"/><text x="${f1(W-gr+10)}" y="${f1(+ya+4)}" class="in-avg">Avg ${avg}%</text>`}${labels}</svg>`;
+}
+  /* ----- End ----- */
 
-  /* the sizes for a chart W px wide with n pairs: the prototype's sums */
-  function sizes(W, n) {
-    const plotW = W - GL - GR, slot = plotW / n, pair = Math.min(48, slot * .72), bw = pair / 2.19, gap = Math.max(1, pair - 2 * bw);
-    return { plotW, slot, pair, bw, gap, between: slot - 2 * bw - gap };
-  }
+  /* the prototype's periods, cut down to Past 3 / 6 / 12 Months and All time */
+  const histAll = () => shipsBig(S.scrN);
+  const perMonths = (per = S.hPer) => per !== 'all' ? per : NOW - Math.min(...histAll().map(x => x[2]));
+  const hShips = (s, per = S.hPer) => histAll().filter(x => x[2] >= NOW - perMonths(per));
+  const perWin = (per = S.hPer) => { const nm = perMonths(per); return { m0: NOW - nm, m1: NOW, t0: mStart(NOW - nm), t1: mStart(NOW) }; };
+  const rgFor = () => '';
+  const insPlotH = () => 300;   /* the page fits it to the window, 210–640px */
 
-  const cv = document.createElement('canvas').getContext('2d');
-  const textW = (s, font) => { cv.font = font; return cv.measureText(s).width; };
-
-  /* the chart for these shipments at width W: the title row, the plot, the months and the legend, as one SVG */
-  function draw(W, list) {
-    const n = list.length, monthly = n >= MONTHLY, m0 = Math.min(...list.map(x => x[2])), nm = NOW - m0, yrs = nm > 12;
-    const z = sizes(W, monthly ? nm : n), { plotW, slot, bw, gap } = z;
-    const top = 46 + TOP, base = top + PLOT_H, y = v => top + PLOT_H * (1 - v / 100);
-    const avg = Math.round(list.reduce((a, x) => a + Math.max(x[4], x[5]), 0) / n);
-    const bar = (x0, v, cls) => `<rect class="${cls}" x="${f1(x0)}" y="${f1(y(v))}" width="${f1(bw)}" height="${f1(base - y(v))}"/>` +
-      (monthly ? `<path d="M${f1(x0)} ${f1(y(v) + .6)}H${f1(x0 + bw)}" stroke="#404040" stroke-width="1.2" stroke-dasharray="3 2"/>` : '');
-    const pairG = (xc, v, w, hx0, hx1, tip) => `<g class="c-p">${bar(xc - gap / 2 - bw, v, 'v')}${bar(xc + gap / 2, w, 'w')}<rect class="c-hit" x="${f1(hx0)}" y="${top}" width="${f1(hx1 - hx0)}" height="${PLOT_H}" data-tx="${f1(xc)}" data-ty="${f1(y(Math.max(v, w)))}" data-tip="${esc(tip)}"/></g>`;
-    let g = `<text x="0" y="21"><tspan class="c-t">Utilisation history</tspan>${monthly ? `<tspan class="c-cap" dx="10">Monthly averages · ${n} shipments</tspan>` : ''}</text>`;
-    [0, 25, 50, 75, 100].forEach(v => { g += `<path d="M${GL} ${f1(y(v))}H${f1(W - GR)}" stroke="${v ? '#EFEFEF' : '#D9D9D9'}"/><text x="${GL - 8}" y="${f1(y(v) + 3.5)}" text-anchor="end" class="c-ax">${v}%</text>`; });
-    let labels = '', short;
-    const label = (xc, x0, k, m, wide) => {
-      const mo = MO[m % 12], t = short ? mo[0] : !yrs && (k === 0 || mo === 'Jan') && wide >= 62 ? `${mo} ${yr(m)}` : mo;
-      labels += `<text x="${f1(xc)}" y="${base + 19}" text-anchor="middle" class="c-mo">${t}</text>${k ? `<path d="M${f1(x0)} ${base}v5" stroke="#C9C9C9"/>` : ''}`;
-      if (yrs && (k === 0 || mo === 'Jan')) labels += `<text x="${f1(xc)}" y="${base + 33}" text-anchor="middle" class="c-yr">${yr(m)}</text>`;
-    };
-    if (monthly) {
-      short = slot < 30;
-      for (let k = 0; k < nm; k++) {
-        const m = m0 + k, x0 = GL + slot * k, xc = x0 + slot / 2, l = list.filter(x => x[2] === m);
-        if (l.length) { const v = mean(l, 4), w = mean(l, 5); g += pairG(xc, v, w, x0, x0 + slot, `<b>${MO[m % 12]} ${yr(m)}</b> · ${v}% volume · ${w}% weight<br><span>Average of ${l.length} shipment${l.length === 1 ? '' : 's'}</span>`); }
-        label(xc, x0, k, m, slot);
-      }
-    } else {
-      const xs = list.map((x, i) => GL + slot * (i + .5));
-      const hx = i => i ? (xs[i - 1] + xs[i]) / 2 : GL, hx1 = i => i < n - 1 ? (xs[i] + xs[i + 1]) / 2 : GL + plotW;
-      list.forEach((x, i) => { g += pairG(xs[i], x[4], x[5], hx(i), hx1(i), `<b>${x[0]}</b> · ${x[4]}% volume · ${x[5]}% weight<br><span>${x[1]} ${MO[x[2] % 12]} ${yr(x[2])} · ${SZL[x[3]]}</span>`); });
-      const groups = [];
-      for (let m = m0; m < NOW; m++) { const idx = list.map((x, i) => x[2] === m ? i : -1).filter(i => i >= 0); if (idx.length) groups.push([m, hx(idx[0]), hx1(idx[idx.length - 1])]); }
-      short = Math.min(...groups.map(q => q[2] - q[1])) < 30;
-      groups.forEach(([m, x0, x1], k) => label((x0 + x1) / 2, x0, k, m, x1 - x0));
-    }
-    const ya = y(avg);
-    g += `<path d="M${GL} ${f1(ya)}H${f1(W - GR)}" stroke="#404040" stroke-width="1.2" stroke-dasharray="3 3"/><text x="${f1(W - GR + 10)}" y="${f1(ya + 4)}" class="c-avg">Avg ${avg}%</text>${labels}`;
-    // the legend, centred 14px under the chart
-    const names = monthly ? ['Average volume', 'Average weight'] : ['Volume', 'Weight'];
-    const iw = names.map(s => 16 + textW(s, '12px Inter'));
-    const ly = base + 28 + (yrs ? 14 : 0) + 14;
-    let lx = W / 2 - (iw[0] + 16 + iw[1]) / 2;
-    names.forEach((s, i) => {
-      const c = i ? WT : VOL;
-      g += monthly
-        ? `<rect x="${f1(lx)}" y="${ly + 3}" width="10" height="10" fill="${c}"/><path d="M${f1(lx)} ${ly + 3.6}h10" stroke="#404040" stroke-width="1.2" stroke-dasharray="3 2"/>`
-        : `<rect x="${f1(lx)}" y="${ly + 3}" width="10" height="10" rx="3" fill="${c}"/>`;
-      g += `<text x="${f1(lx + 16)}" y="${ly + 12}" class="c-lg">${s}</text>`;
-      lx += iw[i] + 16;
-    });
-    const H = ly + 16;
-    return { z, monthly, nm, yrs, short, n,
-      svg: `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${n} shipments as ${monthly ? `${nm} monthly pairs` : `${n} pairs`} on a ${W}px chart">${g}</svg>` };
-  }
-
-  /* two slots enlarged, each 170 px here, with the bar, the gap, the space between pairs and the slot measured */
-  function anatomy(z) {
-    const S = 170, L = 8, base = 82, k = S / z.slot, b = z.bw * k, gp = z.gap * k, xc = i => L + S * i + S / 2, lx = L + 2 * S + 18;
-    const h = [[62, 38], [48, 56]];
-    let s = '';
-    [0, 1, 2].forEach(i => { s += `<path d="M${L + S * i} 4V${base}" class="an-edge"/>`; });
-    [0, 1].forEach(i => { s += `<rect x="${f1(xc(i) - gp / 2 - b)}" y="${base - h[i][0]}" width="${(b).toFixed(2)}" height="${h[i][0]}" fill="${VOL}"/><rect x="${f1(xc(i) + gp / 2)}" y="${base - h[i][1]}" width="${(b).toFixed(2)}" height="${h[i][1]}" fill="${WT}"/>`; });
-    s += `<path d="M${L} ${base}H${L + 2 * S}" class="an-base"/>`;
-    const p1L = xc(0) - gp / 2 - b, p1R = xc(0) + gp / 2 + b, p2L = xc(1) - gp / 2 - b;
-    [['Bar', p1L, p1L + b, z.bw], ['Gap in pair', xc(0) - gp / 2, xc(0) + gp / 2, z.gap], ['Between pairs', p1R, p2L, z.between], ['Slot', L, L + S, z.slot]].forEach(([name, a, c, v], r) => {
-      const yy = base + 16 + r * 17;
-      s += `<path d="M${a.toFixed(2)} ${yy}H${c.toFixed(2)}M${a.toFixed(2)} ${yy - 4}v8M${c.toFixed(2)} ${yy - 4}v8" class="an-dim"/><path d="M${(c + 6).toFixed(2)} ${yy}H${lx - 6}" class="an-lead"/>`;
-      s += `<text x="${lx}" y="${yy + 4.5}" class="an-l">${name} <tspan class="an-v">${f1(v)} px</tspan></text>`;
-    });
-    const H = base + 16 + 3 * 17 + 10;
-    return `<svg viewBox="0 0 ${lx + 150} ${H}" aria-hidden="true">${s}</svg>`;
-  }
-
-  const WINS = [{ v: 1280, label: '1280', note: 'chart 1012' }, { v: 1440, label: '1440', note: 'chart 1172' }, { v: 1920, label: '1920', note: 'chart 1652' }];
-  const NS = [6, 25, 71, 99, 100, 142].map(v => ({ v, label: String(v), note: v === 99 ? 'last per shipment' : v === 100 ? 'monthly' : '' }));
-  const state = { win: 1280, n: 71 };
-
-  function chips(box, items, key) {
-    box.innerHTML = '';
-    items.forEach(it => {
-      const b = document.createElement('button');
-      b.type = 'button'; b.className = 'chip';
-      b.innerHTML = it.label + (it.note ? `<small>${it.note}</small>` : '');
-      b.addEventListener('click', () => { state[key] = it.v; render(); });
-      box.appendChild(b);
-      it._el = b;
-    });
-  }
-  chips($('#c-wins'), WINS, 'win');
-  chips($('#c-ns'), NS, 'n');
+  const SIDE = 284, fm = v => v.toLocaleString('en-GB'), ui = { win: 1280, k: 1 };
+  const menu = (ic, l) => `<span class="hp-btn">${ic}<span>${l}</span>${TM_CHEV}</span>`;
 
   function render() {
-    const W = Math.max(280, state.win - SIDE), list = SHIPS.slice(-state.n), d = draw(W, list), frame = $('#c-art');
-    frame.innerHTML = d.svg;
-    const shown = frame.clientWidth ? Math.round((frame.clientWidth - 32) / W * 100) : 0;
-    $('#c-cap').innerHTML = `Window <b>${state.win}</b> · chart <b>${W}</b> px${shown ? `, shown at ${shown}%` : ''} · the latest ${state.n} shipment${state.n === 1 ? '' : 's'} of the 100+ sample, All time`;
-    $('#c-anat').innerHTML = anatomy(d.z);
-    const rows = [
-      ['Chart', d.monthly ? 'Monthly averages' : 'Per shipment'],
-      ['Pairs', d.monthly ? `${d.nm} months` : `${d.n}`],
-      ['Plot', `${d.z.plotW} px wide`],
-      ['Bars', d.z.bw >= 21.89 ? 'Full size' : `${Math.round(d.z.bw / 21.92 * 100)}% of full size`],
-      ['Months', d.short ? 'One letter (J)' : 'Three letters (Jan)'],
-      ['Year row', d.yrs ? 'Yes, over 12 months' : 'No, 12 months or less']
-    ];
-    $('#c-read').innerHTML = rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
-    $('#c-win').value = state.win; $('#c-win-out').textContent = state.win;
-    $('#c-n').value = state.n; $('#c-n-out').textContent = state.n;
-    WINS.forEach(it => it._el.setAttribute('aria-pressed', String(it.v === state.win)));
-    NS.forEach(it => it._el.setAttribute('aria-pressed', String(it.v === state.n)));
+    const W = ui.win - SIDE, n = hShips(null).length, ln = lnOn(n), la = ln && lnAvg(n), ea = bdEach(n), P = bdPlan(), card = $('#c-card');
+    card.style.width = W + 'px';
+    card.innerHTML = `<div class="in-h ch"><div class="in-hl"><h2>Utilisation history</h2><span class="in-cap" id="in-cap">${fm(n)} shipment${n === 1 ? '' : 's'}</span></div>`
+      + `<span class="in-fl">${bdSeg()}${menu(TM_BARS, HMEAS.find(m => m[0] === S.hMs)[1])}${menu(TM_CAL, S.hPer === 'all' ? 'All time' : `<span class="tm-p">Past</span> ${S.hPer} Months`)}</span></div>`
+      + `${bdStats(P)}<div class="in-sub"><p class="in-axk" id="in-axk"></p></div><div class="hc" id="in-chart"></div>`
+      + `<ul class="in-lg in-lg-c" aria-label="Legend">${ln ? lnLg(P, la) : bdLg(P, ea)}</ul>`;
+    const k = ln ? 'ln' : n < inLim() ? 'pr' : 'bd';
+    axKey(k, n);
+    $('#in-chart').innerHTML = k === 'ln' ? insLineSvg(W, 0) : k === 'pr' ? insPairSvg(W, 0) : insBandSvg(W, 0);
+    const g = $('#in-chart svg[data-cap]'); if (g) $('#in-cap').textContent = g.dataset.cap;
+    fit();
+    const what = n < IN_MONTHLY ? `one ${S.bdLn ? 'point' : 'bar'} per shipment (under ${IN_MONTHLY})`
+      : `<b>${BD_NM[P.st][0].toLowerCase()}</b>: ${P.bs.length} ${BD_NM[P.st][1]}, ${(n / P.bs.length).toFixed(1)} shipments each on average`;
+    $('#c-cap').innerHTML = `Window <b>${ui.win}</b> · chart <b>${W}</b> px${ui.k < 1 ? `, shown at ${Math.round(ui.k * 100)}%` : ''} · <b>${fm(n)}</b> shipments in the period → ${what}`;
+    root.querySelectorAll('.ch-ctl .chip').forEach(b => b.setAttribute('aria-pressed', String(b._get() === b._v)));
   }
-  $('#c-win').addEventListener('input', e => { state.win = +e.target.value; render(); });
-  $('#c-n').addEventListener('input', e => { state.n = +e.target.value; render(); });
+  /* scale the card to the frame's width; the card keeps its real size inside */
+  function fit() {
+    const card = $('#c-card'), W = ui.win - SIDE, avail = $('#c-frame').clientWidth - 48;
+    ui.k = avail > 0 ? Math.min(1, avail / W) : 1;
+    card.style.transform = `scale(${ui.k})`;
+    $('#c-fit').style.height = Math.ceil(card.offsetHeight * ui.k) + 'px';
+  }
 
-  // hover: the pair goes darker (CSS) and the tooltip shows over it, as in the prototype
-  const frame = $('#c-art');
-  const hideTip = () => frame.querySelectorAll('.c-tip').forEach(t => t.remove());
-  frame.addEventListener('mouseover', e => {
-    const hit = e.target.closest('.c-hit');
-    if (!hit) return;
-    hideTip();
-    const svg = hit.ownerSVGElement, o = svg.getBoundingClientRect(), k = o.width / svg.viewBox.baseVal.width, f = frame.getBoundingClientRect();
-    const t = document.createElement('div');
-    t.className = 'c-tip'; t.innerHTML = hit.dataset.tip;
-    t.style.left = (o.left - f.left + hit.dataset.tx * k) + 'px'; t.style.top = (o.top - f.top + hit.dataset.ty * k) + 'px';
-    frame.appendChild(t);
-    const tr = t.getBoundingClientRect(), dx = tr.left < f.left + 8 ? f.left + 8 - tr.left : tr.right > f.right - 8 ? f.right - 8 - tr.right : 0;
-    if (dx) t.style.left = (parseFloat(t.style.left) + dx) + 'px';
+  function chips(box, items, set, get) {
+    items.forEach(([v, label, note]) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'chip'; b._v = v; b._get = get;
+      b.innerHTML = label + (note ? `<small>${note}</small>` : '');
+      b.addEventListener('click', () => { set(v); render(); });
+      box.appendChild(b);
+    });
+  }
+  chips($('#c-wins'), [[1280, '1280', 'chart 996'], [1440, '1440', 'chart 1156'], [1920, '1920', 'chart 1636']], v => { ui.win = v; }, () => ui.win);
+  chips($('#c-ns'), [[142, '142'], [500, '500'], [2000, '2,000'], [5000, '5,000']], v => { S.scrN = v; }, () => S.scrN);
+  chips($('#c-pers'), [[3, 'Past 3 Months'], [6, 'Past 6 Months'], [12, 'Past 12 Months'], ['all', 'All time']], v => { S.hPer = v; }, () => S.hPer);
+  chips($('#c-mss'), [['vw', 'Volume and Weight'], ['v', 'Volume'], ['w', 'Weight']], v => { S.hMs = v; }, () => S.hMs);
+
+  /* Line | Bars, as on the page */
+  $('#c-card').addEventListener('click', e => {
+    const b = e.target.closest('[data-bd-ln]'); if (!b) return;
+    S.bdLn = b.dataset.bdLn === '1'; render(); $(`[data-bd-ln="${b.dataset.bdLn}"]`).focus();
   });
-  frame.addEventListener('mouseleave', hideTip);
-
-  // the size table, from the same sums
-  const TW = [1280, 1440, 1920];
-  $('#c-sizes-h').innerHTML = `<tr><th>Pairs</th>${TW.map(w => `<th>${w} window · chart ${w - SIDE}</th>`).join('')}</tr>`;
-  $('#c-sizes').innerHTML = [[6], [12], [16], [25], [40], [71], [99], [12, 1], [22, 1], [36, 1]].map(([n, m]) =>
-    `<tr><td>${m ? `${n} months<small>monthly</small>` : `${n} shipments`}</td>${TW.map(w => { const z = sizes(w - SIDE, n); return `<td>${f1(z.bw)} · ${f1(z.gap)} · ${f1(z.between)}</td>`; }).join('')}</tr>`).join('');
+  /* hover: the prototype's tooltip, placed in the card's own px and kept at full size however small the card is shown */
+  const hideTip = () => root.querySelectorAll('.hc-tip').forEach(t => t.remove());
+  $('#c-card').addEventListener('mouseover', e => {
+    const hit = e.target.closest('.hc-hit'); hideTip(); if (!hit) return;
+    const t = document.createElement('div'), k = ui.k, tx = +hit.dataset.tx;
+    t.className = 'hc-tip'; t.innerHTML = hit.dataset.tip;
+    t.style.left = tx + 'px'; t.style.top = (hit.dataset.ty - 8 / k) + 'px'; t.style.transform = `translate(-50%,-100%) scale(${1 / k})`;
+    hit.closest('.hc').appendChild(t);
+    const f = $('#c-frame').getBoundingClientRect(), r = t.getBoundingClientRect(), dx = r.left < f.left + 8 ? f.left + 8 - r.left : r.right > f.right - 8 ? f.right - 8 - r.right : 0;
+    if (dx) t.style.left = (tx + dx / k) + 'px';
+  });
+  $('#c-card').addEventListener('mouseleave', hideTip);
 
   // colours
   const sw = [
-    ['Volume', '#7681FC'], ['Volume, hover', '#5E6AF0'], ['Weight', '#F9B474'], ['Weight, hover', '#F29D55'],
-    ['Average line, dashed tops', '#404040'], ['Avg label', '#464646'], ['Gridlines', '#EFEFEF'], ['0% line', '#D9D9D9'],
-    ['Month ticks', '#C9C9C9'], ['Y axis text', '#909090'], ['Month and legend text', '#6C6C6C'], ['Year text', '#9A9A9A'], ['Tooltip', '#1E1E1E']
+    ['Under 40%', '#EC8B8B'], ['Under 40%, hover', '#E06C6C'], ['40–69%', '#A4ACFC'], ['40–69%, hover', '#8A94F8'], ['70% and over', '#A8DDB5'], ['70% and over, hover', '#86CC98'],
+    ['Line, dot rings', '#5A5E70'], ['Hover guide', '#BDBDBD'], ['Avg line', '#404040'], ['Gridlines', '#EFEFEF'], ['0 line', '#D9D9D9'], ['Month ticks', '#C9C9C9'],
+    ['Y axis text', '#909090'], ['Labels, legend', '#6C6C6C'], ['Years, counts', '#9A9A9A'], ['Box borders', '#D5D5D5'], ['Switch, picked', '#EBEDFF'], ['Tooltip', '#1E1E1E']
   ];
   $('#c-swatches').innerHTML = sw.map(([name, c]) => `<div><i style="background:${c}"></i><span>${name}<code>${c}</code></span></div>`).join('');
 
   render();
-  /* the scale it's shown at needs the panel on screen, and the legend's spacing needs Inter loaded */
-  $('#chart').addEventListener('tabshown', () => requestAnimationFrame(render));
+  /* the scale needs the panel on screen, and the sizes need Inter loaded */
+  root.addEventListener('tabshown', () => requestAnimationFrame(render));
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(render);
   let rz = 0;
-  addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { if (!$('#chart').hidden) render(); }); });
+  addEventListener('resize', () => { cancelAnimationFrame(rz); rz = requestAnimationFrame(() => { if (!root.hidden) fit(); }); });
 })();
 
 /* ---------- Tabs ---------- */
