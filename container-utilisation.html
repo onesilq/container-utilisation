@@ -517,7 +517,7 @@ h1,h2,h3,p{margin:0}
 .in-axk{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px 18px;margin:0 0 0 auto;font-size:11px;font-weight:500;line-height:16px;letter-spacing:.03em;text-transform:uppercase;color:#202020}
 .in-axk>span{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
 .in-axk svg{flex:none}
-.in-axk .ak-l{color:#9A9A9A}
+.in-axk .ak-l{color:#909090}
 .in-fl{display:flex;align-items:center;gap:8px}
 .in-lg{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0;padding:0;list-style:none;font-size:12px;line-height:16px;color:#6C6C6C}
 .in-lg li{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
@@ -542,7 +542,8 @@ h1,h2,h3,p{margin:0}
 .in-ax{font-size:10px;fill:#909090}
 .in-mo{font-size:12px;fill:#6C6C6C}
 /* over 12 months (All time, v91) the year goes on a line of its own under the first month and each January */
-.in-yr{font-size:10.5px;fill:#9A9A9A}
+/* v134: years #909090, as the Figma (was #9A9A9A) */
+.in-yr{font-size:10.5px;fill:#909090}
 .in-avg{font-size:12px;font-weight:600;fill:#464646}
 .ic-b{transition:fill .12s}
 /* The chart (designer, 16 Nov): the title row with the grey period menu, the chart 14px under it, and the legend centred 14px under the chart
@@ -558,14 +559,17 @@ h1,h2,h3,p{margin:0}
 /* Bands (v113): option A of analytics-5000-shipments-options. One blue ramp (red until v114, designer, 4 Dec), darkest where the most space is unused,
    grey where it's well used. The blues are the Analytics marine's darker and lighter steps.
    Since v124 (designer, 7 Dec) Bands uses Line's dot colours: under 50% soft red, 50–69% light blue, 70% and over soft green (v113–v123: dark blue, light blue, grey) */
-.bd0{fill:#EC8B8B;background:#EC8B8B}
-.bd1{fill:#A4ACFC;background:#A4ACFC}
-.bd2{fill:#A8DDB5;background:#A8DDB5}
-.ic:hover .ic-b.bd0{fill:#E06C6C}
-.ic:hover .ic-b.bd1{fill:#8A94F8}
-.ic:hover .ic-b.bd2{fill:#86CC98}
+/* v134 (designer, 8 Dec, from Figma 425:32435 / 425:33462): the bands take the Design tokens' Interface colours: Red/300 #F8998F, Marine/400 #A7B0FF,
+   Green/300 #87E0AD (were #EC8B8B, #A4ACFC, #A8DDB5). Hover goes one step darker, Red/400 #F46E63, Marine/500 #7681FC, Green/400 #50D38B, for bars
+   and, new in v134, Line's dots (which still grow 1.4×) */
+.bd0{fill:#F8998F;background:#F8998F}
+.bd1{fill:#A7B0FF;background:#A7B0FF}
+.bd2{fill:#87E0AD;background:#87E0AD}
+.ic:hover .ic-b.bd0,.ic:hover .ln-d.bd0{fill:#F46E63}
+.ic:hover .ic-b.bd1,.ic:hover .ln-d.bd1{fill:#7681FC}
+.ic:hover .ic-b.bd2,.ic:hover .ln-d.bd2{fill:#50D38B}
 .ic.pt,.in-lg i.pt{opacity:.45}
-.in-lg .bd-n{color:#9A9A9A;font-variant-numeric:tabular-nums}
+.in-lg .bd-n{color:#909090;font-variant-numeric:tabular-nums}
 .hc-tip i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}
 /* Bands' figures as Silq's stat boxes, v129 (designer, 8 Dec: match the live Insights › Transit time page's Total Shipments / Most Departures boxes).
    One 84px strip, 1px #D5D5D5 border, 8px corners, light shadow, three equal boxes split by 1px lines. Label 12px with its first part grey; the number
@@ -579,20 +583,21 @@ h1,h2,h3,p{margin:0}
 .bx-v{display:flex;align-items:center;gap:8px;min-width:0}
 .bx-v b{flex:none;font-size:32px;font-weight:400;line-height:40px;font-variant-numeric:tabular-nums}
 .bx-p{display:inline-flex;align-items:center;gap:6px;min-width:0;padding:2px 8px;border:1px solid #D5D5D5;border-radius:999px;font-size:12px;line-height:16px;overflow:hidden;text-overflow:ellipsis}
-.bx-p i{flex:none;width:8px;height:8px;border-radius:50%;background:#EC8B8B;box-shadow:inset 0 0 0 1.5px #5A5E70}
-.ln-p{fill:none;stroke:#5A5E70;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.bx-p i{flex:none;width:8px;height:8px;border-radius:50%;background:#F8998F;box-shadow:inset 0 0 0 1.5px #5A5E70}
+/* v134: the line and the dot and legend rings are #6C6C6C (were #5A5E70) */
+.ln-p{fill:none;stroke:#6C6C6C;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .ln-g{stroke:#BDBDBD;stroke-dasharray:2 3;opacity:0;transition:opacity .12s}
 .ic:hover .ln-g{opacity:1}
 .ln-h{fill:#FFFFFF}
-.ln-d{stroke:#5A5E70;stroke-width:1.5}
-.ln-d.bd0{fill:#EC8B8B}
-.ln-d.bd2{fill:#A8DDB5}
+.ln-d{stroke:#6C6C6C;stroke-width:1.5}
+.ln-d.bd0{fill:#F8998F}
+.ln-d.bd2{fill:#87E0AD}
 .ln-d,.ln-h{transform-box:fill-box;transform-origin:center;transition:transform .12s}
 .ic:hover .ln-d,.ic:hover .ln-h{transform:scale(1.4)}
 .in-lg i.ln-k,.hc-tip i.ln-k{border-radius:50%}
-.in-lg i.ln-k.bd0,.hc-tip i.ln-k.bd0{background:#EC8B8B}
-.in-lg i.ln-k.bd2,.hc-tip i.ln-k.bd2{background:#A8DDB5}
-.in-lg i.ln-k{box-shadow:inset 0 0 0 1.5px #5A5E70}
+.in-lg i.ln-k.bd0,.hc-tip i.ln-k.bd0{background:#F8998F}
+.in-lg i.ln-k.bd2,.hc-tip i.ln-k.bd2{background:#87E0AD}
+.in-lg i.ln-k{box-shadow:inset 0 0 0 1.5px #6C6C6C}
 /* Line | Bars, v129 (designer, 8 Dec): Silq's segmented buttons from Insights › Transit time (Ocean FCL | Ocean LCL | Air | Ocean SCL): 30px, white with a
    1px #B1B1B1 border and grey text; the picked one light blue #EBEDFF with a #334BFA border and #293CC8 text; 5px outer corners, a light shadow */
 .bd-sg{display:inline-flex;border-radius:5px;box-shadow:0 1px 2px rgba(0,0,0,.08)}
@@ -1671,12 +1676,12 @@ function insMonthSvg(W,T){
   const bar=(x0,v,cls,b=bw)=>`<rect class="ic-b ${cls}" x="${f1(x0)}" y="${f1(y(v))}" width="${f1(b)}" height="${f1(base-y(v))}"/><path class="ic-dt" d="M${f1(x0)} ${f1(y(v)+.6)}H${f1(x0+b)}"/>`;
   const avg=Math.round(list.reduce((a,x)=>a+msVal(x[4],x[5]),0)/n), mean=(l,i)=>Math.round(l.reduce((a,x)=>a+x[i],0)/l.length);
   let grid='', cols='', labels='';
-  [0,25,50,75,100].forEach(v=>{ grid+=`<path d="M${gl} ${f1(y(v))}H${f1(W-gr)}" stroke="${v?'#EFEFEF':'#D9D9D9'}"/><text x="${gl-8}" y="${f1(y(v)+3.5)}" text-anchor="end" class="in-ax">${v}%</text>`; });
+  [0,25,50,75,100].forEach(v=>{ grid+=`<path d="M${gl} ${f1(y(v))}H${f1(W-gr)}" stroke="${v?'#EBEBEB':'#D5D5D5'}"/><text x="${gl-8}" y="${f1(y(v)+3.5)}" text-anchor="end" class="in-ax">${v}%</text>`; });
   for(let k=0;k<nm;k++){ const m=m0+k, x0=gl+slot*k, xc=x0+slot/2, mo=HMONTHS[m][0], l=list.filter(x=>x[2]===m);
     if(l.length){ const v=mean(l,4), w=mean(l,5), tip=`<b>${mo} ${HMONTHS[m][1]}</b> · ${msTip(v,w)}<br><span>Average of ${l.length} shipment${l.length===1?'':'s'}</span>`;
       cols+=`<g class="ic">${msBars(bar,xc,v,w,bw,gap,slot)}<rect class="hc-hit" x="${f1(x0)}" y="${top}" width="${f1(slot)}" height="${H}" data-tx="${f1(xc)}" data-ty="${f1(y(msVal(v,w)))}" data-tip="${tip.replace(/"/g,'&quot;')}"/></g>`; }
     const t=short?mo[0]:!yrs&&(k===0||mo==='Jan')&&slot>=62?`${mo} ${HMONTHS[m][1]}`:mo;
-    labels+=`<text x="${f1(xc)}" y="${base+19}" text-anchor="middle" class="in-mo">${t}</text>${k?`<path d="M${f1(x0)} ${base}v5" stroke="#C9C9C9"/>`:''}`;
+    labels+=`<text x="${f1(xc)}" y="${base+19}" text-anchor="middle" class="in-mo">${t}</text>${k?`<path d="M${f1(x0)} ${base}v5" stroke="#D5D5D5"/>`:''}`;
     if(yrs&&(k===0||mo==='Jan')) labels+=`<text x="${f1(xc)}" y="${base+33}" text-anchor="middle" class="in-yr">${HMONTHS[m][1]}</text>`; }
   const ya=f1(y(avg));
   return `<svg class="in-svg" viewBox="0 0 ${W} ${base+28+(yrs?14:0)}" width="${W}" height="${base+28+(yrs?14:0)}" data-cap="Monthly averages · ${n.toLocaleString('en-GB')} shipments" role="img" aria-label="Average ${msWhat().toLowerCase()} used each month by ${n} shipments over ${nm} months${msSide()}. ${msAvg(avg)} per shipment.">
@@ -1725,7 +1730,7 @@ function insBandSvg(W,T){
   const P=bdPlan(), {st,bs,n}=P, f1=v=>v.toFixed(1), gl=38, gr=16, top=22, H=insPlotH(W,T,28+14+30), base=top+H, plotW=W-gl-gr, slot=plotW/bs.length, bw=Math.min(32,slot*.6);
   const mx=Math.max(1,...bs.map(b=>b.n)), stp=[5,10,20,25,50,100,200,250,500,1000,2000,2500,5000].find(v=>mx/v<=5)||10000, yMax=Math.ceil(mx/stp)*stp, y=v=>base-H*v/yMax;
   let grid='', cols='', labels='', pm=-1, py=-1;
-  for(let v=0;v<=yMax;v+=stp) grid+=`<path d="M${gl} ${f1(y(v))}H${f1(W-gr)}" stroke="${v?'#EFEFEF':'#D9D9D9'}"/><text x="${gl-8}" y="${f1(y(v)+3.5)}" text-anchor="end" class="in-ax">${v.toLocaleString('en-GB')}</text>`;
+  for(let v=0;v<=yMax;v+=stp) grid+=`<path d="M${gl} ${f1(y(v))}H${f1(W-gr)}" stroke="${v?'#EBEBEB':'#D5D5D5'}"/><text x="${gl-8}" y="${f1(y(v)+3.5)}" text-anchor="end" class="in-ax">${v.toLocaleString('en-GB')}</text>`;
   bs.forEach((b,i)=>{ const x0=gl+slot*i, xc=x0+slot/2; let acc=0, segs='';
     b.bd.forEach((c,j)=>{ if(!c) return; const v=c, y1=y(acc), y2=y(acc+v); acc+=v;
       segs+=`<rect class="ic-b bd${j}" x="${f1(xc-bw/2)}" y="${f1(y2+1)}" width="${f1(bw)}" height="${f1(Math.max(0,y1-y2-1))}"/>`; });
@@ -1752,6 +1757,7 @@ function insBandSvg(W,T){
    counts points by band (weeks, months or quarters; or shipments). No figures row, as in the screenshot, until v126 (Bands' row since).
    Dot fills (designer, 7 Dec, v120): under 50% soft red #EC8B8B, 50–69% light blue #A4ACFC, 70% and over soft green #A8DDB5, each ringed in the line's
    slate grey #5A5E70 since v121 (v118–v120 had a darker ring of each dot's own colour); the legend and hover swatches match. Bands keeps its blues and grey.
+   Since v134 (designer, 8 Dec, Figma) the fills are the Interface tokens Red/300, Marine/400 and Green/300, and the line and rings #6C6C6C; see .bd0.
    Line goes to averages at IN_MONTHLY (80) shipments whatever the measure menu says (lnAvg, designer, 7 Dec, v119): with Volume or Weight alone too,
    not at IN_ONE (120) as the other options do. */
 const lnAvg=n=>n>=IN_MONTHLY;
@@ -1774,7 +1780,7 @@ function insLineSvg(W,T){
       const lab=st==='week'?(slot>=44?`${d.getUTCDate()} ${MON3[m]}`:m!==pm?MON3[m]:''):st==='month'?(slot<30?MON3[m][0]:MON3[m]):`Q${Math.floor(new Date(b.s).getUTCMonth()/3)+1}`;
       if(lab) labels+=`<text x="${f1(lx)}" y="${base+19}" text-anchor="${an}" class="in-mo">${lab}</text>`;
       if(yy!==py) labels+=`<text x="${f1(lx)}" y="${base+33}" text-anchor="${an}" class="in-yr">${yy}</text>`;
-      if(i&&st!=='week') labels+=`<path d="M${f1(x0)} ${base}v5" stroke="#C9C9C9"/>`;
+      if(i&&st!=='week') labels+=`<path d="M${f1(x0)} ${base}v5" stroke="#D5D5D5"/>`;
       pm=m; py=yy;
       if(!b.n) return {x:xc,x0,x1:x0+slot,ty:base,tip:`<b>${bdTtl(st,b)}</b> · No shipments`};
       const u=Math.round(b.u/b.n), j=bdV(u); cnt[j]++;
@@ -1786,10 +1792,10 @@ function insLineSvg(W,T){
     const groups=[]; for(let m=m0;m<m1;m++){ const idx=list.map((x,i)=>x[2]===m?i:-1).filter(i=>i>=0); if(idx.length) groups.push([m,hx(idx[0]),hx1(idx[idx.length-1])]); }
     const short=Math.min(...groups.map(g=>g[2]-g[1]))<30;
     groups.forEach(([m,x0,x1],k)=>{ const mo=HMONTHS[m][0], t=short?mo[0]:!yrs&&(k===0||mo==='Jan')&&x1-x0>=62?`${mo} ${HMONTHS[m][1]}`:mo;
-      labels+=`<text x="${f1((x0+x1)/2)}" y="${base+19}" text-anchor="middle" class="in-mo">${t}</text>${k?`<path d="M${f1(x0)} ${base}v5" stroke="#C9C9C9"/>`:''}`;
+      labels+=`<text x="${f1((x0+x1)/2)}" y="${base+19}" text-anchor="middle" class="in-mo">${t}</text>${k?`<path d="M${f1(x0)} ${base}v5" stroke="#D5D5D5"/>`:''}`;
       if(yrs&&(k===0||mo==='Jan')) labels+=`<text x="${f1((x0+x1)/2)}" y="${base+33}" text-anchor="middle" class="in-yr">${HMONTHS[m][1]}</text>`; }); }
   const y=v=>top+H*(1-v/100), r=Math.max(3,Math.min(4.5,slot*.32));
-  [0,25,50,75,100].forEach(v=>{ grid+=`<path d="M${gl} ${f1(y(v))}H${f1(W-gr)}" stroke="${v?'#EFEFEF':'#D9D9D9'}"/><text x="${gl-8}" y="${f1(y(v)+3.5)}" text-anchor="end" class="in-ax">${v}%</text>`; });
+  [0,25,50,75,100].forEach(v=>{ grid+=`<path d="M${gl} ${f1(y(v))}H${f1(W-gr)}" stroke="${v?'#EBEBEB':'#D5D5D5'}"/><text x="${gl-8}" y="${f1(y(v)+3.5)}" text-anchor="end" class="in-ax">${v}%</text>`; });
   const segs=[]; let cur=[]; pts.forEach(p=>{ if(p.y===undefined){ if(cur.length) segs.push(cur); cur=[]; } else cur.push([p.x,p.y]); }); if(cur.length) segs.push(cur);
   const line=segs.filter(g=>g.length>1).map(g=>`<path class="ln-p" d="${monoD(g)}"/>`).join('');
   const dots=pts.map(p=>`<g class="ic">${p.y===undefined?'':`<path class="ln-g" d="M${f1(p.x)} ${top}V${base}"/><circle class="ln-h" cx="${f1(p.x)}" cy="${f1(p.y)}" r="${f1(r+1.5)}"/><circle class="ln-d bd${p.j}" cx="${f1(p.x)}" cy="${f1(p.y)}" r="${f1(r)}"/>`}<rect class="hc-hit" x="${f1(p.x0)}" y="${top}" width="${f1(p.x1-p.x0)}" height="${H}" data-tx="${f1(p.x)}" data-ty="${f1(p.ty)}" data-tip="${p.tip.replace(/"/g,'&quot;')}"/></g>`).join('');
@@ -1818,13 +1824,13 @@ function insWeekSvg(W,T){
   const avg=Math.round(list.reduce((a,x)=>a+msVal(x[4],x[5]),0)/n), mean=(l,i)=>Math.round(l.reduce((a,x)=>a+x[i],0)/l.length);
   const wks=Array.from({length:nw},()=>[]); list.forEach(x=>{ wks[Math.floor((mStart(x[2])+(x[1]-1)*DAY-w0)/WK)].push(x); });
   let grid='', cols='', labels='';
-  [0,25,50,75,100].forEach(v=>{ grid+=`<path d="M${gl} ${f1(y(v))}H${f1(W-gr)}" stroke="${v?'#EFEFEF':'#D9D9D9'}"/><text x="${gl-8}" y="${f1(y(v)+3.5)}" text-anchor="end" class="in-ax">${v}%</text>`; });
+  [0,25,50,75,100].forEach(v=>{ grid+=`<path d="M${gl} ${f1(y(v))}H${f1(W-gr)}" stroke="${v?'#EBEBEB':'#D5D5D5'}"/><text x="${gl-8}" y="${f1(y(v)+3.5)}" text-anchor="end" class="in-ax">${v}%</text>`; });
   wks.forEach((l,i)=>{ if(!l.length) return; const x0=gl+slot*i, xc=x0+slot/2, v=mean(l,4), w=mean(l,5), tip=`<b>${wkTxt(w0+i*WK,p0,t1-DAY)}</b> · ${msTip(v,w)}<br><span>Average of ${l.length} shipment${l.length===1?'':'s'}</span>`;
     cols+=`<g class="ic">${msBars(bar,xc,v,w,bw,gap,slot)}<rect class="hc-hit" x="${f1(x0)}" y="${top}" width="${f1(slot)}" height="${H}" data-tx="${f1(xc)}" data-ty="${f1(y(msVal(v,w)))}" data-tip="${tip.replace(/"/g,'&quot;')}"/></g>`; });
   const mx=Array.from({length:nm},(_,k)=>[m0+k,xt(Math.max(t0,mStart(m0+k))),Math.min(gl+plotW,xt(Math.min(t1,mStart(m0+k+1))))]), short=Math.min(...mx.map(g=>g[2]-g[1]))<30;
   if(days) wks.forEach((l,i)=>{ labels+=`<text x="${f1(gl+slot*(i+.5))}" y="${base+19}" text-anchor="middle" class="in-mo">${new Date(w0+i*WK).getUTCDate()}</text>`; });
   mx.forEach(([m,x0,x1],k)=>{ const mo=HMONTHS[m][0], xc=f1((x0+x1)/2), t=short?mo[0]:!yrs&&(k===0||mo==='Jan')&&x1-x0>=62?`${mo} ${HMONTHS[m][1]}`:mo;
-    labels+=`<path d="M${f1(x0)} ${base}v5" stroke="#C9C9C9"/>`;
+    labels+=`<path d="M${f1(x0)} ${base}v5" stroke="#D5D5D5"/>`;
     if(days) labels+=`<text x="${xc}" y="${base+33}" text-anchor="middle" class="in-yr">${k===0||mo==='Jan'?`${mo} ${HMONTHS[m][1]}`:mo}</text>`;
     else { labels+=`<text x="${xc}" y="${base+19}" text-anchor="middle" class="in-mo">${t}</text>`;
       if(yrs&&(k===0||mo==='Jan')) labels+=`<text x="${xc}" y="${base+33}" text-anchor="middle" class="in-yr">${HMONTHS[m][1]}</text>`; } });
@@ -1844,13 +1850,13 @@ function insPairSvg(W,T){
   const bar=(x0,v,cls,b=bw)=>`<rect class="ic-b ${cls}" x="${f1(x0)}" y="${f1(y(v))}" width="${f1(b)}" height="${f1(base-y(v))}"/>`;
   const avg=Math.round(list.reduce((a,x)=>a+msVal(x[4],x[5]),0)/n);
   let grid='', cols='', labels='';
-  [0,25,50,75,100].forEach(v=>{ grid+=`<path d="M${gl} ${f1(y(v))}H${f1(W-gr)}" stroke="${v?'#EFEFEF':'#D9D9D9'}"/><text x="${gl-8}" y="${f1(y(v)+3.5)}" text-anchor="end" class="in-ax">${v}%</text>`; });
+  [0,25,50,75,100].forEach(v=>{ grid+=`<path d="M${gl} ${f1(y(v))}H${f1(W-gr)}" stroke="${v?'#EBEBEB':'#D5D5D5'}"/><text x="${gl-8}" y="${f1(y(v)+3.5)}" text-anchor="end" class="in-ax">${v}%</text>`; });
   list.forEach((x,i)=>{ const j=bdOf(x), tip=`<b>${x[0]}</b> · ${msTip(x[4],x[5])}${ea?`<br><i class="bd${j}"></i>${BD_L[j]}`:''}<br><span>${x[1]} ${HMONTHS[x[2]][0]} ${HMONTHS[x[2]][1]} · ${SZL[x[3]]}</span>`;
     cols+=`<g class="ic">${ea?bar(xs[i]-eb/2,msVal(x[4],x[5]),'bd'+j,eb):msBars(bar,xs[i],x[4],x[5],bw,gap,slot)}<rect class="hc-hit" x="${f1(hx(i))}" y="${top}" width="${f1(hx1(i)-hx(i))}" height="${H}" data-tx="${f1(xs[i])}" data-ty="${f1(y(msVal(x[4],x[5])))}" data-tip="${tip.replace(/"/g,'&quot;')}"/></g>`; });
   const groups=[]; for(let m=m0;m<m1;m++){ const idx=list.map((x,i)=>x[2]===m?i:-1).filter(i=>i>=0); if(idx.length) groups.push([m,hx(idx[0]),hx1(idx[idx.length-1])]); }
   const short=Math.min(...groups.map(g=>g[2]-g[1]))<30;
   groups.forEach(([m,x0,x1],k)=>{ const mo=HMONTHS[m][0], t=short?mo[0]:!yrs&&(k===0||mo==='Jan')&&x1-x0>=62?`${mo} ${HMONTHS[m][1]}`:mo;
-    labels+=`<text x="${f1((x0+x1)/2)}" y="${base+19}" text-anchor="middle" class="in-mo">${t}</text>${k?`<path d="M${f1(x0)} ${base}v5" stroke="#C9C9C9"/>`:''}`;
+    labels+=`<text x="${f1((x0+x1)/2)}" y="${base+19}" text-anchor="middle" class="in-mo">${t}</text>${k?`<path d="M${f1(x0)} ${base}v5" stroke="#D5D5D5"/>`:''}`;
     if(yrs&&(k===0||mo==='Jan')) labels+=`<text x="${f1((x0+x1)/2)}" y="${base+33}" text-anchor="middle" class="in-yr">${HMONTHS[m][1]}</text>`; });
   const ya=f1(y(avg));
   return `<svg class="in-svg" viewBox="0 0 ${W} ${base+28+(yrs?14:0)}" width="${W}" height="${base+28+(yrs?14:0)}"${ea?` data-ea="${n}"`:''} role="img" aria-label="${ea&&S.hMs==='vw'?'The higher of volume and weight':msWhat()} used by each of ${S.hPer==='n'?`the latest ${n} shipments`:`${n} shipments ${S.hPer==='r'?rgFor():`in the last ${nm} months`}`}, oldest to newest${ea?`, one bar each, coloured by space used: ${ec[0]} under 40%, ${ec[1]} 40 to 69% and ${ec[2]} 70% or more`:msSide()}. ${msAvg(avg)}.">
@@ -1878,14 +1884,14 @@ function insScrollSvg(W,T,list=hShips(null)){
   const bar=(x0,v,cls,b=bw)=>`<rect class="ic-b ${cls}" x="${f1(x0)}" y="${f1(y(v))}" width="${f1(b)}" height="${f1(base-y(v))}"/>`;
   const hi=x=>msVal(x[4],x[5]), avg=Math.round(list.reduce((a,x)=>a+hi(x),0)/n);
   let grid='', cols='', labels='', strip='';
-  [0,25,50,75,100].forEach(v=>{ grid+=`<path d="M${gl} ${f1(y(v))}H${f1(W-gr)}" stroke="${v?'#EFEFEF':'#D9D9D9'}"/><text x="${gl-8}" y="${f1(y(v)+3.5)}" text-anchor="end" class="in-ax">${v}%</text>`; });
+  [0,25,50,75,100].forEach(v=>{ grid+=`<path d="M${gl} ${f1(y(v))}H${f1(W-gr)}" stroke="${v?'#EBEBEB':'#D5D5D5'}"/><text x="${gl-8}" y="${f1(y(v)+3.5)}" text-anchor="end" class="in-ax">${v}%</text>`; });
   vis.forEach((x,i)=>{ const xc=gl+slot*(i+.5), tip=`<b>${x[0]}</b> · ${msTip(x[4],x[5])}<br><span>${x[1]} ${HMONTHS[x[2]][0]} ${HMONTHS[x[2]][1]} · ${SZL[x[3]]}</span>`;
     cols+=`<g class="ic">${msBars(bar,xc,x[4],x[5],bw,gap,slot)}<rect class="hc-hit" x="${f1(gl+slot*i)}" y="${top}" width="${f1(slot)}" height="${H}" data-tx="${f1(xc)}" data-ty="${f1(y(hi(x)))}" data-tip="${tip.replace(/"/g,'&quot;')}"/></g>`; });
   /* the months in view, each under its shipments, with the year on its own line under the first and each January (always, so the plot keeps its height) */
   const groups=[]; vis.forEach((x,i)=>{ const g=groups[groups.length-1]; if(g&&g[0]===x[2]) g[2]=gl+slot*(i+1); else groups.push([x[2],gl+slot*i,gl+slot*(i+1)]); });
   const short=Math.min(...groups.map(g=>g[2]-g[1]))<30;
   groups.forEach(([m,x0,x1],j)=>{ const mo=HMONTHS[m][0], xc=f1((x0+x1)/2);
-    labels+=`<text x="${xc}" y="${base+19}" text-anchor="middle" class="in-mo">${short?mo[0]:mo}</text>${j?`<path d="M${f1(x0)} ${base}v5" stroke="#C9C9C9"/>`:''}`;
+    labels+=`<text x="${xc}" y="${base+19}" text-anchor="middle" class="in-mo">${short?mo[0]:mo}</text>${j?`<path d="M${f1(x0)} ${base}v5" stroke="#D5D5D5"/>`:''}`;
     if(j===0||mo==='Jan') labels+=`<text x="${xc}" y="${base+33}" text-anchor="middle" class="in-yr">${HMONTHS[m][1]}</text>`; });
   /* the overview strip: 36px tall, 48px under the plot, the plot's width; a line and the year where each year starts */
   const y0=base+48, sh=36, sb=y0+sh-4, sw=plotW/n, bh=v=>(sh-8)*v/100;
