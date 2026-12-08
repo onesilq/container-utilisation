@@ -589,7 +589,7 @@ ContainerAnimation.play(el);                              <span class="c">// pla
             <tr><td>80 or more</td><td>Shipments are grouped by week, month or quarter: the first that gives <b>at most 54 groups</b> with <b>5 or more shipments each on average</b>. Line: one point per group, at the group's average, in that average's band colour. Bars: one stacked bar per group, counting its shipments in each band, under 40% at the bottom. The Y axis becomes Shipments.</td></tr>
             <tr><td>Every measure</td><td>The switch at 80 is the same for Volume and Weight, Volume, or Weight, so Line and Bars always change together.</td></tr>
             <tr><td>Empty groups</td><td>A week, month or quarter with no shipments keeps its place: a gap in the line, an empty slot in Bars.</td></tr>
-            <tr><td>Part groups</td><td>When the period cuts the first or last group short, Bars fades it to 45% and the legend adds “Faded: part week”. Its tooltip gives the days it covers.</td></tr>
+            <tr><td>Part groups</td><td>Weeks are calendar weeks, Monday to Sunday, so a period that starts on the 1st usually begins with a part week, and may end with one. A part group averages only its days inside the period. Bars fades it to 45% and the legend adds “Faded: part week”. Line keeps the dot's fill but makes its border dotted, and the legend adds “Dotted: part week”. The tooltip gives the days it covers: “1–3 May 2026 · part week (3 of 7 days)”.</td></tr>
           </tbody>
         </table>
       </div>
@@ -960,7 +960,7 @@ function bdPlan(){ const list=hShips(null), n=list.length, {t0,t1}=perWin(); let
   list.forEach(x=>{ const t=shipT(x), u=msVal(x[4],x[5]), j=bdOf(x); while(i<p.bs.length-1&&t>=p.bs[i].e) i++; p.bs[i].n++; p.bs[i].bd[j]++; p.bs[i].u+=u; tot[j]++; sum+=u; un+=1-u/100; });
   return {...p,n,tot,avg:Math.round(sum/n),un:Math.round(un)}; }
 const bdTtl=(st,b)=>{ const s=new Date(b.cs), e=new Date(b.ce-DAY);
-  if(st==='week') return wkTxt(b.s,b.cs,b.ce-DAY)+(b.part?' · part week':'');
+  if(st==='week') return wkTxt(b.s,b.cs,b.ce-DAY)+(b.part?` · part week (${Math.round((b.ce-b.cs)/DAY)} of 7 days)`:'');
   if(st==='month') return `${MON3[s.getUTCMonth()]} ${s.getUTCFullYear()}`+(b.part?` · ${s.getUTCDate()}–${e.getUTCDate()} only`:'');
   const q=new Date(b.s); return `Q${Math.floor(q.getUTCMonth()/3)+1} ${q.getUTCFullYear()}`+(b.part?` · ${s.getUTCMonth()===e.getUTCMonth()?MON3[s.getUTCMonth()]:`${MON3[s.getUTCMonth()]}–${MON3[e.getUTCMonth()]}`} only`:''); };
 const bdSeg=()=>`<span class="bd-sg" role="group" aria-label="Chart type"><button type="button" data-bd-ln="1" aria-pressed="${S.bdLn}">Line</button><button type="button" data-bd-ln="0" aria-pressed="${!S.bdLn}">Bars</button></span>`;
@@ -1001,7 +1001,8 @@ const monoD=p=>{ const n=p.length, f1=v=>v.toFixed(1), d=[], m=[];
   for(let k=0;k<n-1;k++){ const h=(p[k+1][0]-p[k][0])/3; s+=`C${f1(p[k][0]+h)} ${f1(p[k][1]+m[k]*h)} ${f1(p[k+1][0]-h)} ${f1(p[k+1][1]-m[k+1]*h)} ${f1(p[k+1][0])} ${f1(p[k+1][1])}`; }
   return s; };
 const lnLg=(P,la)=>{ const c=la?[0,1,2].map(j=>P.bs.filter(b=>b.n&&bdV(Math.round(b.u/b.n))===j).length):P.tot;
-  return BD_L.map((l,j)=>`<li><i class="ln-k bd${j}"></i>${la?'Average '+l.toLowerCase():l} <span class="bd-n">${c[j].toLocaleString('en-GB')}${la?' '+BD_NM[P.st][c[j]===1?2:1]:''}</span></li>`).join(''); };
+  return BD_L.map((l,j)=>`<li><i class="ln-k bd${j}"></i>${la?'Average '+l.toLowerCase():l} <span class="bd-n">${c[j].toLocaleString('en-GB')}${la?' '+BD_NM[P.st][c[j]===1?2:1]:''}</span></li>`).join('')
+    +(la&&P.bs.some(b=>b.part&&b.n)?`<li><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4.25" fill="#FFFFFF" stroke="#6C6C6C" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="0 2.67"/></svg>Dotted: part ${BD_NM[P.st][2]}</li>`:''); };
 function insLineSvg(W,T){
   const list=hShips(null), n=list.length, la=lnAvg(n), f1=v=>v.toFixed(1), fm=v=>v.toLocaleString('en-GB'), gl=38, gr=64, top=22, plotW=W-gl-gr;
   const avg=Math.round(list.reduce((a,x)=>a+msVal(x[4],x[5]),0)/n), cnt=[0,0,0];
@@ -1015,7 +1016,7 @@ function insLineSvg(W,T){
       pm=m; py=yy;
       if(!b.n) return {x:xc,x0,x1:x0+slot,ty:base,tip:`<b>${bdTtl(st,b)}</b> · No shipments`};
       const u=Math.round(b.u/b.n), j=bdV(u); cnt[j]++;
-      return {x:xc,y:y(u),j,x0,x1:x0+slot,ty:y(u),tip:`<b>${bdTtl(st,b)}</b> · ${fm(b.n)} shipment${b.n===1?'':'s'}<br>Average ${u}%<br>`+b.bd.map((c,k)=>`<i class="ln-k bd${k}"></i>${BD_L[k]}: ${fm(c)} (${Math.round(c/b.n*100)}%)`).join('<br>')}; });
+      return {x:xc,y:y(u),j,pt:b.part,x0,x1:x0+slot,ty:y(u),tip:`<b>${bdTtl(st,b)}</b> · ${fm(b.n)} shipment${b.n===1?'':'s'}<br>Average ${u}%<br>`+b.bd.map((c,k)=>`<i class="ln-k bd${k}"></i>${BD_L[k]}: ${fm(c)} (${Math.round(c/b.n*100)}%)`).join('<br>')}; });
   } else { const {m0,m1}=perWin(), nm=m1-m0; yrs=nm>12; H=insPlotH(W,T,28+(yrs?14:0)+30); base=top+H; slot=plotW/n; ht=base+28+(yrs?14:0); const y=v=>top+H*(1-v/100);
     const xs=list.map((x,i)=>gl+slot*(i+.5)), hx=i=>i?(xs[i-1]+xs[i])/2:gl, hx1=i=>i<n-1?(xs[i]+xs[i+1])/2:gl+plotW;
     pts=list.map((x,i)=>{ const u=msVal(x[4],x[5]), j=bdOf(x); cnt[j]++;
@@ -1025,11 +1026,11 @@ function insLineSvg(W,T){
     groups.forEach(([m,x0,x1],k)=>{ const mo=HMONTHS[m][0], t=short?mo[0]:!yrs&&(k===0||mo==='Jan')&&x1-x0>=62?`${mo} ${HMONTHS[m][1]}`:mo;
       labels+=`<text x="${f1((x0+x1)/2)}" y="${base+19}" text-anchor="middle" class="in-mo">${t}</text>${k?`<path d="M${f1(x0)} ${base}v5" stroke="#D5D5D5"/>`:''}`;
       if(yrs&&(k===0||mo==='Jan')) labels+=`<text x="${f1((x0+x1)/2)}" y="${base+33}" text-anchor="middle" class="in-yr">${HMONTHS[m][1]}</text>`; }); }
-  const y=v=>top+H*(1-v/100), r=Math.max(3,Math.min(4.5,slot*.32));
+  const y=v=>top+H*(1-v/100), r=Math.max(3,Math.min(4.5,slot*.32)), dd=(2*Math.PI*r/Math.round(2*Math.PI*r/2.6)).toFixed(2);
   [0,25,50,75,100].forEach(v=>{ grid+=`<path d="M${gl} ${f1(y(v))}H${f1(W-gr)}" stroke="${v?'#EBEBEB':'#D5D5D5'}"/><text x="${gl-8}" y="${f1(y(v)+3.5)}" text-anchor="end" class="in-ax">${v}%</text>`; });
   const segs=[]; let cur=[]; pts.forEach(p=>{ if(p.y===undefined){ if(cur.length) segs.push(cur); cur=[]; } else cur.push([p.x,p.y]); }); if(cur.length) segs.push(cur);
   const line=segs.filter(g=>g.length>1).map(g=>`<path class="ln-p" d="${monoD(g)}"/>`).join('');
-  const dots=pts.map(p=>`<g class="ic">${p.y===undefined?'':`<path class="ln-g" d="M${f1(p.x)} ${top}V${base}"/><circle class="ln-h" cx="${f1(p.x)}" cy="${f1(p.y)}" r="${f1(r+1.5)}"/><circle class="ln-d bd${p.j}" cx="${f1(p.x)}" cy="${f1(p.y)}" r="${f1(r)}"/>`}<rect class="hc-hit" x="${f1(p.x0)}" y="${top}" width="${f1(p.x1-p.x0)}" height="${H}" data-tx="${f1(p.x)}" data-ty="${f1(p.ty)}" data-tip="${p.tip.replace(/"/g,'&quot;')}"/></g>`).join('');
+  const dots=pts.map(p=>`<g class="ic">${p.y===undefined?'':`<path class="ln-g" d="M${f1(p.x)} ${top}V${base}"/><circle class="ln-h" cx="${f1(p.x)}" cy="${f1(p.y)}" r="${f1(r+1.5)}"/><circle class="ln-d bd${p.j}" cx="${f1(p.x)}" cy="${f1(p.y)}" r="${f1(r)}"${p.pt?` stroke-dasharray="0 ${dd}" stroke-linecap="round"`:''}/>`}<rect class="hc-hit" x="${f1(p.x0)}" y="${top}" width="${f1(p.x1-p.x0)}" height="${H}" data-tx="${f1(p.x)}" data-ty="${f1(p.ty)}" data-tip="${p.tip.replace(/"/g,'&quot;')}"/></g>`).join('');
   const ya=f1(y(avg)), what=S.hMs==='vw'?'the higher of volume and weight':msWhat().toLowerCase();
   const aria=la?`${BD_NM[st][0]} average of ${what} used by ${n} shipments, over ${pts.length} ${BD_NM[st][1]}, as a line. Each point is coloured by its average: ${cnt[0]} under 40%, ${cnt[1]} 40 to 69% and ${cnt[2]} 70% or more.`
     :`${what[0].toUpperCase()+what.slice(1)} used by each of ${S.hPer==='n'?`the latest ${n} shipments`:`${n} shipments ${S.hPer==='r'?rgFor():S.hPer==='all'?'so far':`in the last ${S.hPer} months`}`}, oldest to newest, as a line. Each point is coloured by space used: ${cnt[0]} under 40%, ${cnt[1]} 40 to 69% and ${cnt[2]} 70% or more.`;
