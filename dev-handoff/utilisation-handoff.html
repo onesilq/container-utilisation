@@ -570,13 +570,40 @@ ContainerAnimation.play(el);                              <span class="c">// pla
             <tr><td>Bands</td><td>Under 40%, 40–69%, and 70% and over. Each band has its own colour, used by the dots, bars, pill and legend.</td></tr>
             <tr><td>Line | Bars</td><td>A switch in the title row, left of the Measure and Period menus. Line is picked when the page opens.</td></tr>
             <tr><td>Under 80 shipments</td><td>In the chosen period: one point (Line) or one bar (Bars) per shipment, oldest to newest, in its band's colour, under the months. Line has the dashed “Avg 54%” line; Bars leaves it out.</td></tr>
-            <tr><td>80 or more</td><td>Shipments are grouped by week, month or quarter: the first that gives <b>at most 54 groups</b> with <b>5 or more shipments each on average</b>. Line: one point per group, at the group's average, in that average's band colour. Bars: one stacked bar per group, counting its shipments in each band, under 40% at the bottom. The Y axis becomes Shipments.</td></tr>
+            <tr><td>80 or more</td><td>Shipments are grouped by week, month or quarter: see <a href="#c-h-step">Week, month or quarter</a>. Line: one point per group, at the group's average, in that average's band colour. Bars: one stacked bar per group, counting its shipments in each band, under 40% at the bottom. The Y axis becomes Shipments.</td></tr>
             <tr><td>Every measure</td><td>The switch at 80 is the same for Volume and Weight, Volume, or Weight, so Line and Bars always change together.</td></tr>
             <tr><td>Empty groups</td><td>A week, month or quarter with no shipments keeps its place: a gap in the line, an empty slot in Bars.</td></tr>
             <tr><td>Part groups</td><td>Weeks are calendar weeks, Monday to Sunday, so a period that starts on the 1st usually begins with a part week, and may end with one. A part group averages only its days inside the period. Bars fades it to 45% and the legend adds “Faded: part week”. Line keeps the dot's fill but makes its border dotted, and the legend adds “Dotted: part week”. The tooltip gives the days it covers: “1–3 May 2026 · part week (3 of 7 days)”.</td></tr>
           </tbody>
         </table>
       </div>
+    </section>
+
+    <section aria-labelledby="c-h-step">
+      <h2 id="c-h-step">Week, month or quarter</h2>
+      <p class="sub">From 80 shipments, the chart groups them. It tries weeks first, then months, then quarters, and takes the first that passes both tests:</p>
+      <ol class="notes">
+        <li><b>54 groups or fewer.</b> More, and the bars and dots get too thin.</li>
+        <li><b>5 or more shipments per group, on average</b> (shipments in the period ÷ groups). Fewer, and each average rests on too few shipments.</li>
+      </ol>
+      <p class="sub">If quarters fail too, it still uses quarters. The window width plays no part: only the period and how many shipments are in it. The line under the live chart says which step it took and why.</p>
+      <div class="table-wrap">
+        <table class="rules">
+          <thead><tr><th>Period</th><th>Weeks in it</th><th>Weekly from</th><th>Under that</th></tr></thead>
+          <tbody>
+            <tr><td>Past 3 Months</td><td>14</td><td>80 shipments, so always weekly</td><td>—</td></tr>
+            <tr><td>Past 6 Months</td><td>27</td><td>135 shipments</td><td>Monthly</td></tr>
+            <tr><td>Past 12 Months</td><td>53</td><td>265 shipments</td><td>Monthly</td></tr>
+            <tr><td>All time (22 months)</td><td>96</td><td>Never: over 54 weeks</td><td>Monthly from 110 shipments, else quarterly</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="sub">Weeks are counted for the live chart's dates, to 31 Oct 2026. With other dates a period can have a week more or fewer.</p>
+<pre><code><span class="c">// the step, from 80 shipments (weeks run Monday to Sunday)</span>
+for (const step of ['week', 'month', 'quarter']) {
+  groups = splitPeriod(step);
+  if (groups.length &lt;= 54 &amp;&amp; n / groups.length &gt;= 5) break;
+}</code></pre>
     </section>
 
     <section aria-labelledby="c-h-figs">
@@ -592,12 +619,7 @@ ContainerAnimation.play(el);                              <span class="c">// pla
           </tbody>
         </table>
       </div>
-<pre><code><span class="c">// the step, from 80 shipments: week, month or quarter (weeks run Monday to Sunday)</span>
-for (const step of ['week', 'month', 'quarter']) {
-  groups = splitPeriod(step);
-  if (groups.length &lt;= 54 &amp;&amp; n / groups.length &gt;= 5) break;
-}
-<span class="c">// a shipment's figure (% used) and its band: 0 under 40%, 1 40–69%, 2 70% and over</span>
+<pre><code><span class="c">// a shipment's figure (% used) and its band: 0 under 40%, 1 40–69%, 2 70% and over</span>
 const fig  = s =&gt; measure === 'both' ? Math.max(s.volume, s.weight) : s[measure];
 const band = u =&gt; u &lt; 40 ? 0 : u &lt; 70 ? 1 : 2;
 <span class="c">// the three figures</span>
