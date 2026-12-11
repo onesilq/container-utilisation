@@ -1736,11 +1736,11 @@ const bdTtl=(st,b)=>{ const s=new Date(b.cs), e=new Date(b.ce-DAY);
 const bdSeg=()=>`<span class="bd-sg" role="group" aria-label="Chart type"><button type="button" data-bd-ln="1" aria-pressed="${S.bdLn}">Line</button><button type="button" data-bd-ln="0" aria-pressed="${!S.bdLn}">Bars</button></span>`;
 const bdStats=P=>{ const f=v=>v.toLocaleString('en-GB');
   /* v129: three stat boxes (see .bd-bx); each box's hover text says a little more. v139 (designer, 11 Dec): four. One box per band (Under 40%,
-     40–69%, 70% and above), each the count and a pill with the band's dot and its share of shipments, then Average Space Used. Unused Space (the
+     40–69%, 70% and above; v141, designer: no "Full" after them), each the count and a pill with the band's dot and its share of shipments, then Average Space Used. Unused Space (the
      empty share of each container, added up) is gone; the band counts left the legend for these boxes. Always volume (P is bdPlan('v')). */
   const L=['Under 40%','40–69%','70% and above'], H=['under 40%','40–69%','70% or more'];
   return `<div class="bd-bx" role="group" aria-label="Figures">`
-    +L.map((l,j)=>`<div${P.tot[j]>=1000?' class="bx-k"':''} title="${f(P.tot[j])} of ${f(P.n)} shipments were ${H[j]} full, by volume"><span class="bx-l"><span>${l}</span> Full</span><span class="bx-v"><b>${f(P.tot[j])}</b><span class="bx-p"><i class="bd${j}" aria-hidden="true"></i>${Math.round(P.tot[j]/P.n*100)}% of shipments</span></span></div>`).join('')
+    +L.map((l,j)=>`<div${P.tot[j]>=1000?' class="bx-k"':''} title="${f(P.tot[j])} of ${f(P.n)} shipments were ${H[j]} full, by volume"><span class="bx-l"><span>${l}</span></span><span class="bx-v"><b>${f(P.tot[j])}</b><span class="bx-p"><i class="bd${j}" aria-hidden="true"></i>${Math.round(P.tot[j]/P.n*100)}% of shipments</span></span></div>`).join('')
     +`<div title="The average volume used per shipment"><span class="bx-l"><span>Average</span> Space Used</span><span class="bx-v"><b>${P.avg}%</b></span></div></div>`; };
 /* v137: the legend's measure controls, drawn from the Figma components (Checkbox and Radio, Small): a 20px frame, a 16px box with a 1.5px #B1B1B1
    border and 3px corners, ticked #334BFA with a white check; a radio ring #B1B1B1, picked #334BFA with a white centre. Labels 12px #202020, 4px from
